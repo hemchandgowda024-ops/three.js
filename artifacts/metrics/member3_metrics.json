@@ -1,0 +1,3636 @@
+{
+  "member": "Member 3 - Water-Profile Clustering & Association Mining",
+  "features_used": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "excluded_columns": [
+    "Potability (excluded during clustering)",
+    "sample_id"
+  ],
+  "scalers_tested": [
+    "StandardScaler",
+    "MinMaxScaler",
+    "RobustScaler"
+  ],
+  "selected_algorithm": "KMeans (k=2, RobustScaler)",
+  "why_kmeans_over_dbscan": "DBSCAN either collapsed dense data into 1 dominant cluster or marked a large share as noise without native out-of-sample .predict() support. Agglomerative hierarchical clustering also lacks native .predict() for single unseen inputs. K-Means provides balanced, interpretable water-profile centroids and direct assignment for Member 4's app.",
+  "train_silhouette": 0.09705890581757057,
+  "test_silhouette": 0.09226005048953652,
+  "train_cluster_counts": {
+    "0": 1367,
+    "1": 1253
+  },
+  "test_cluster_counts": {
+    "0": 337,
+    "1": 319
+  },
+  "pca_explained_variance_ratio": [
+    0.2055,
+    0.1428,
+    0.1103
+  ],
+  "pca_scatter_points": [
+    {
+      "sample_id": 1,
+      "pc1": 0.0333,
+      "pc2": -2.3729,
+      "pc3": -1.0836,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 13,
+      "pc1": -0.9757,
+      "pc2": -0.2847,
+      "pc3": -1.3709,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 20,
+      "pc1": 0.0209,
+      "pc2": 0.0956,
+      "pc3": 0.8408,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 26,
+      "pc1": 1.1572,
+      "pc2": -2.4105,
+      "pc3": 1.0358,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 37,
+      "pc1": -0.353,
+      "pc2": 0.0896,
+      "pc3": 2.7783,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 53,
+      "pc1": 0.4603,
+      "pc2": 1.5395,
+      "pc3": 0.0843,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 87,
+      "pc1": 0.0192,
+      "pc2": 1.7909,
+      "pc3": -0.4652,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 95,
+      "pc1": -0.2363,
+      "pc2": -0.6728,
+      "pc3": 0.0586,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 103,
+      "pc1": -0.3113,
+      "pc2": -0.3186,
+      "pc3": -1.2298,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 121,
+      "pc1": 0.2648,
+      "pc2": -0.3126,
+      "pc3": -1.0709,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 130,
+      "pc1": -2.551,
+      "pc2": -0.0425,
+      "pc3": -1.1773,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 143,
+      "pc1": 0.1029,
+      "pc2": 0.464,
+      "pc3": -0.1261,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 150,
+      "pc1": 0.8896,
+      "pc2": 0.2497,
+      "pc3": 0.2842,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 152,
+      "pc1": -1.3525,
+      "pc2": -0.2019,
+      "pc3": 0.1641,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 161,
+      "pc1": 0.9761,
+      "pc2": 1.1199,
+      "pc3": 0.9515,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 186,
+      "pc1": 0.2595,
+      "pc2": -0.5354,
+      "pc3": 0.3063,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 189,
+      "pc1": -0.4664,
+      "pc2": -0.8416,
+      "pc3": -2.0468,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 200,
+      "pc1": -0.6386,
+      "pc2": -0.3875,
+      "pc3": 1.1444,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 202,
+      "pc1": -0.3218,
+      "pc2": 0.8617,
+      "pc3": -0.5458,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 206,
+      "pc1": -1.8034,
+      "pc2": 0.5157,
+      "pc3": -1.0052,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 216,
+      "pc1": -1.9807,
+      "pc2": 0.511,
+      "pc3": -0.1452,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 225,
+      "pc1": 1.1137,
+      "pc2": -0.8319,
+      "pc3": 2.1725,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 230,
+      "pc1": -0.1818,
+      "pc2": -0.2091,
+      "pc3": 0.0394,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 246,
+      "pc1": 0.0849,
+      "pc2": -2.0847,
+      "pc3": -1.6504,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 259,
+      "pc1": -0.6809,
+      "pc2": -0.3813,
+      "pc3": 0.8442,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 268,
+      "pc1": -1.7036,
+      "pc2": 0.2527,
+      "pc3": 1.2634,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 285,
+      "pc1": -0.2695,
+      "pc2": -1.0605,
+      "pc3": 1.6139,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 299,
+      "pc1": -1.0306,
+      "pc2": 0.3004,
+      "pc3": 0.0172,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 307,
+      "pc1": -0.0131,
+      "pc2": -0.9135,
+      "pc3": 0.6336,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 322,
+      "pc1": -2.2336,
+      "pc2": 0.303,
+      "pc3": -0.6531,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 335,
+      "pc1": 1.8491,
+      "pc2": 0.8008,
+      "pc3": -2.7946,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 351,
+      "pc1": -4.369,
+      "pc2": 0.8647,
+      "pc3": -0.6115,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 363,
+      "pc1": 1.7613,
+      "pc2": -0.5999,
+      "pc3": 1.52,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 375,
+      "pc1": -0.3794,
+      "pc2": -0.4863,
+      "pc3": 0.4262,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 382,
+      "pc1": -1.9789,
+      "pc2": -0.9697,
+      "pc3": 0.6317,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 392,
+      "pc1": 0.4313,
+      "pc2": 0.0746,
+      "pc3": 0.2365,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 398,
+      "pc1": 0.1217,
+      "pc2": 0.6718,
+      "pc3": 1.8292,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 401,
+      "pc1": 2.8209,
+      "pc2": 0.9048,
+      "pc3": -0.2363,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 408,
+      "pc1": 2.808,
+      "pc2": -0.4427,
+      "pc3": 0.0689,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 412,
+      "pc1": -0.2073,
+      "pc2": 0.0143,
+      "pc3": 0.1769,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 422,
+      "pc1": -1.0437,
+      "pc2": -0.1167,
+      "pc3": 0.6846,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 436,
+      "pc1": -1.5527,
+      "pc2": -0.1631,
+      "pc3": 0.757,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 443,
+      "pc1": 0.0832,
+      "pc2": 0.4369,
+      "pc3": 0.2381,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 453,
+      "pc1": -0.2842,
+      "pc2": -1.19,
+      "pc3": -0.2601,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 475,
+      "pc1": 0.0924,
+      "pc2": 0.3757,
+      "pc3": -0.4198,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 490,
+      "pc1": -0.7071,
+      "pc2": -0.0568,
+      "pc3": 0.2452,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 503,
+      "pc1": -0.4446,
+      "pc2": -1.1313,
+      "pc3": 0.0875,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 538,
+      "pc1": 0.8917,
+      "pc2": 0.8248,
+      "pc3": -0.0143,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 544,
+      "pc1": 1.0254,
+      "pc2": 0.7802,
+      "pc3": -0.1703,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 547,
+      "pc1": 0.8479,
+      "pc2": 0.4155,
+      "pc3": -0.5432,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 552,
+      "pc1": -0.03,
+      "pc2": 0.3541,
+      "pc3": 0.06,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 560,
+      "pc1": -0.2572,
+      "pc2": 0.2317,
+      "pc3": 0.0797,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 562,
+      "pc1": 0.2965,
+      "pc2": -0.7167,
+      "pc3": 0.2415,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 566,
+      "pc1": -0.0221,
+      "pc2": -0.7654,
+      "pc3": -0.1655,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 597,
+      "pc1": 0.1164,
+      "pc2": -0.5783,
+      "pc3": -0.4157,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 612,
+      "pc1": -0.5352,
+      "pc2": -0.9813,
+      "pc3": 0.1415,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 619,
+      "pc1": 0.0024,
+      "pc2": 0.7817,
+      "pc3": -0.2169,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 626,
+      "pc1": -0.8157,
+      "pc2": -1.0061,
+      "pc3": 0.1354,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 632,
+      "pc1": 0.0734,
+      "pc2": -0.1143,
+      "pc3": -0.0613,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 644,
+      "pc1": 0.6453,
+      "pc2": 0.7877,
+      "pc3": -0.1809,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 652,
+      "pc1": 1.0469,
+      "pc2": 1.3732,
+      "pc3": 0.3033,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 697,
+      "pc1": -0.0123,
+      "pc2": -0.2029,
+      "pc3": -0.1004,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 716,
+      "pc1": -0.1122,
+      "pc2": -1.4824,
+      "pc3": -0.1973,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 760,
+      "pc1": 1.5254,
+      "pc2": 0.0059,
+      "pc3": -0.0293,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 769,
+      "pc1": 2.1549,
+      "pc2": -1.3003,
+      "pc3": -0.6268,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 781,
+      "pc1": 3.1798,
+      "pc2": -1.61,
+      "pc3": -0.8663,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 787,
+      "pc1": 0.2319,
+      "pc2": 0.1019,
+      "pc3": 1.0026,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 797,
+      "pc1": -1.1542,
+      "pc2": 0.3308,
+      "pc3": 0.3024,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 801,
+      "pc1": 0.7864,
+      "pc2": 1.213,
+      "pc3": 0.3948,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 803,
+      "pc1": -1.4578,
+      "pc2": 0.8505,
+      "pc3": 0.2632,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 807,
+      "pc1": -1.6253,
+      "pc2": 1.7408,
+      "pc3": -0.0769,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 811,
+      "pc1": 0.0455,
+      "pc2": 0.2322,
+      "pc3": 1.3443,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 822,
+      "pc1": 0.39,
+      "pc2": -1.7314,
+      "pc3": 0.0926,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 829,
+      "pc1": -0.1736,
+      "pc2": -0.8139,
+      "pc3": 0.8667,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 840,
+      "pc1": 0.6209,
+      "pc2": -1.5254,
+      "pc3": 0.3667,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 860,
+      "pc1": 0.1811,
+      "pc2": 1.205,
+      "pc3": 0.3956,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 876,
+      "pc1": 0.6197,
+      "pc2": 0.1975,
+      "pc3": -0.377,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 883,
+      "pc1": 0.2429,
+      "pc2": -0.9555,
+      "pc3": -0.1254,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 885,
+      "pc1": 0.0125,
+      "pc2": -0.9858,
+      "pc3": -0.71,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 906,
+      "pc1": -0.3097,
+      "pc2": -0.0565,
+      "pc3": 0.1906,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 920,
+      "pc1": -0.2409,
+      "pc2": -0.0715,
+      "pc3": 0.5162,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 932,
+      "pc1": 0.2361,
+      "pc2": 1.3166,
+      "pc3": 0.0948,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 947,
+      "pc1": -0.2159,
+      "pc2": 0.1159,
+      "pc3": -0.0733,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 959,
+      "pc1": 0.5968,
+      "pc2": -0.9195,
+      "pc3": -0.6584,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 961,
+      "pc1": 1.3318,
+      "pc2": -0.2919,
+      "pc3": 0.1239,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 965,
+      "pc1": -0.0121,
+      "pc2": 0.5499,
+      "pc3": -0.0189,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 967,
+      "pc1": -0.168,
+      "pc2": -0.6109,
+      "pc3": 0.9009,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 979,
+      "pc1": 0.1078,
+      "pc2": 0.7555,
+      "pc3": -0.6085,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1001,
+      "pc1": -0.0665,
+      "pc2": 0.1133,
+      "pc3": 0.116,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1006,
+      "pc1": 0.4111,
+      "pc2": -0.0055,
+      "pc3": -0.5151,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1018,
+      "pc1": -0.3955,
+      "pc2": -0.4773,
+      "pc3": 0.8258,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1022,
+      "pc1": 0.2923,
+      "pc2": 0.5309,
+      "pc3": 0.5203,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1039,
+      "pc1": 1.4418,
+      "pc2": 1.1193,
+      "pc3": -1.4743,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1049,
+      "pc1": 0.0012,
+      "pc2": 0.6024,
+      "pc3": -0.113,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1067,
+      "pc1": 1.4785,
+      "pc2": -0.1134,
+      "pc3": 0.7081,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1069,
+      "pc1": 0.4176,
+      "pc2": -0.2876,
+      "pc3": 0.493,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1077,
+      "pc1": -2.3039,
+      "pc2": 0.2223,
+      "pc3": -1.9854,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1085,
+      "pc1": -1.0517,
+      "pc2": 0.0804,
+      "pc3": -0.1659,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1092,
+      "pc1": 1.9046,
+      "pc2": -0.0362,
+      "pc3": 0.4883,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1099,
+      "pc1": -2.7931,
+      "pc2": 0.1879,
+      "pc3": -1.7898,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1110,
+      "pc1": -0.6298,
+      "pc2": -1.3595,
+      "pc3": 0.2043,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1122,
+      "pc1": 1.4325,
+      "pc2": -0.5441,
+      "pc3": 1.4246,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1127,
+      "pc1": 0.1857,
+      "pc2": 1.1344,
+      "pc3": -1.2853,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1133,
+      "pc1": 0.7062,
+      "pc2": 0.1152,
+      "pc3": -0.4307,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1148,
+      "pc1": 0.1289,
+      "pc2": 0.3633,
+      "pc3": 0.158,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1168,
+      "pc1": -0.1247,
+      "pc2": -0.7587,
+      "pc3": 0.8257,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1176,
+      "pc1": 1.2284,
+      "pc2": 0.8248,
+      "pc3": 0.8349,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1190,
+      "pc1": 0.0129,
+      "pc2": -0.5365,
+      "pc3": 0.7479,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1203,
+      "pc1": 0.2156,
+      "pc2": 0.849,
+      "pc3": -0.3547,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1208,
+      "pc1": -0.1511,
+      "pc2": 0.3687,
+      "pc3": -1.5223,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1219,
+      "pc1": -0.193,
+      "pc2": 0.1799,
+      "pc3": -1.0459,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1243,
+      "pc1": -1.2372,
+      "pc2": -1.3001,
+      "pc3": -0.0933,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1249,
+      "pc1": 1.9085,
+      "pc2": 1.0675,
+      "pc3": -0.1815,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1256,
+      "pc1": 1.1062,
+      "pc2": 0.0333,
+      "pc3": -0.2899,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1271,
+      "pc1": -0.7434,
+      "pc2": 0.1137,
+      "pc3": 0.8863,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1275,
+      "pc1": -0.1766,
+      "pc2": -0.1776,
+      "pc3": -0.3373,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1280,
+      "pc1": -0.2757,
+      "pc2": -0.2422,
+      "pc3": 0.2138,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1285,
+      "pc1": 0.245,
+      "pc2": 0.782,
+      "pc3": -0.7452,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1301,
+      "pc1": -0.6454,
+      "pc2": -2.3846,
+      "pc3": -0.2839,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1315,
+      "pc1": 0.8511,
+      "pc2": -0.264,
+      "pc3": 0.2629,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1334,
+      "pc1": -0.8595,
+      "pc2": -0.8857,
+      "pc3": -0.0878,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1340,
+      "pc1": 0.1656,
+      "pc2": -0.2533,
+      "pc3": -0.4969,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1350,
+      "pc1": 1.6081,
+      "pc2": 0.979,
+      "pc3": -0.1226,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1357,
+      "pc1": -1.0083,
+      "pc2": 0.7205,
+      "pc3": -0.0853,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1360,
+      "pc1": -0.1921,
+      "pc2": 0.9952,
+      "pc3": 0.7679,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1371,
+      "pc1": -0.2984,
+      "pc2": 1.149,
+      "pc3": 0.1113,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1377,
+      "pc1": 1.6107,
+      "pc2": 0.3572,
+      "pc3": 0.6248,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1408,
+      "pc1": 0.3401,
+      "pc2": 1.4133,
+      "pc3": -0.5953,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1431,
+      "pc1": 0.4655,
+      "pc2": -0.2038,
+      "pc3": -0.0317,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1435,
+      "pc1": 0.4006,
+      "pc2": -1.0996,
+      "pc3": -0.0239,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1437,
+      "pc1": -1.535,
+      "pc2": -0.071,
+      "pc3": 0.0567,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1452,
+      "pc1": 1.3917,
+      "pc2": 0.5532,
+      "pc3": -0.2096,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1461,
+      "pc1": 0.0321,
+      "pc2": 0.2856,
+      "pc3": 0.228,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1482,
+      "pc1": 0.5766,
+      "pc2": -0.0844,
+      "pc3": 0.9168,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1488,
+      "pc1": -0.442,
+      "pc2": -0.0341,
+      "pc3": -0.0688,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1493,
+      "pc1": 0.2948,
+      "pc2": -0.3573,
+      "pc3": -0.9968,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1497,
+      "pc1": 0.7389,
+      "pc2": 0.8716,
+      "pc3": 0.5133,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1510,
+      "pc1": -1.0331,
+      "pc2": -0.8042,
+      "pc3": -0.7297,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1516,
+      "pc1": -0.0404,
+      "pc2": 0.8678,
+      "pc3": -1.5799,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1530,
+      "pc1": -0.2954,
+      "pc2": -0.1879,
+      "pc3": -0.3206,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1558,
+      "pc1": 0.2468,
+      "pc2": 0.3317,
+      "pc3": -1.9515,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1574,
+      "pc1": -1.4255,
+      "pc2": 0.5156,
+      "pc3": -0.7076,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1580,
+      "pc1": -0.0663,
+      "pc2": -0.5446,
+      "pc3": 0.2015,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1584,
+      "pc1": -0.4982,
+      "pc2": -0.1251,
+      "pc3": -0.0515,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1588,
+      "pc1": 0.0218,
+      "pc2": 0.0941,
+      "pc3": 0.6347,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1591,
+      "pc1": -0.0695,
+      "pc2": 0.0805,
+      "pc3": -0.6085,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1613,
+      "pc1": -2.2807,
+      "pc2": -0.0679,
+      "pc3": -1.4217,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1619,
+      "pc1": -2.6702,
+      "pc2": 0.0239,
+      "pc3": -0.2525,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1628,
+      "pc1": 1.2283,
+      "pc2": -0.2669,
+      "pc3": -0.1628,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1630,
+      "pc1": 1.1991,
+      "pc2": -0.1639,
+      "pc3": 0.3612,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1652,
+      "pc1": -0.0709,
+      "pc2": -0.0135,
+      "pc3": 0.993,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1656,
+      "pc1": -2.8526,
+      "pc2": -0.6225,
+      "pc3": 1.2581,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1660,
+      "pc1": 1.6397,
+      "pc2": -0.2566,
+      "pc3": -2.2509,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1665,
+      "pc1": -0.5787,
+      "pc2": 0.5999,
+      "pc3": 0.215,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1678,
+      "pc1": -0.3508,
+      "pc2": -0.7643,
+      "pc3": -0.698,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1685,
+      "pc1": -1.2324,
+      "pc2": 0.5033,
+      "pc3": 1.723,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1696,
+      "pc1": 0.5115,
+      "pc2": -0.0221,
+      "pc3": 0.1705,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1700,
+      "pc1": -0.5387,
+      "pc2": 0.5075,
+      "pc3": 0.1915,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1711,
+      "pc1": 0.0168,
+      "pc2": -0.0841,
+      "pc3": 0.5298,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1722,
+      "pc1": 0.4648,
+      "pc2": 0.1659,
+      "pc3": 0.1373,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1735,
+      "pc1": 0.0218,
+      "pc2": -0.1343,
+      "pc3": 1.6308,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1749,
+      "pc1": 0.0391,
+      "pc2": -0.0929,
+      "pc3": -1.2197,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1763,
+      "pc1": 1.7585,
+      "pc2": -0.3998,
+      "pc3": -0.6607,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1769,
+      "pc1": 0.1557,
+      "pc2": 1.1147,
+      "pc3": -2.2956,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1775,
+      "pc1": -0.5921,
+      "pc2": -0.6566,
+      "pc3": -0.1966,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1783,
+      "pc1": -1.3412,
+      "pc2": -0.4058,
+      "pc3": -1.063,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1792,
+      "pc1": 0.1763,
+      "pc2": 0.475,
+      "pc3": 0.7573,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1794,
+      "pc1": -0.0401,
+      "pc2": 0.9492,
+      "pc3": -1.8628,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1802,
+      "pc1": -2.2704,
+      "pc2": 0.6765,
+      "pc3": 1.2387,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1820,
+      "pc1": -0.6361,
+      "pc2": -0.0104,
+      "pc3": 0.1734,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1824,
+      "pc1": 1.4767,
+      "pc2": -0.4627,
+      "pc3": 0.1745,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1834,
+      "pc1": 1.376,
+      "pc2": -0.5814,
+      "pc3": -0.8504,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1855,
+      "pc1": -0.0588,
+      "pc2": 0.2428,
+      "pc3": -0.4939,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 1864,
+      "pc1": -2.056,
+      "pc2": 0.2523,
+      "pc3": 0.9633,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1881,
+      "pc1": -1.3213,
+      "pc2": -0.0555,
+      "pc3": -0.5966,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 1893,
+      "pc1": -0.2774,
+      "pc2": 0.3006,
+      "pc3": 1.0441,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1899,
+      "pc1": -0.3598,
+      "pc2": -0.162,
+      "pc3": 0.6904,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1911,
+      "pc1": 0.0546,
+      "pc2": -0.2146,
+      "pc3": 0.2652,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1914,
+      "pc1": -0.2059,
+      "pc2": -0.0384,
+      "pc3": -0.3844,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1919,
+      "pc1": -0.8006,
+      "pc2": 1.2279,
+      "pc3": 0.4587,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1931,
+      "pc1": -0.5541,
+      "pc2": -0.1329,
+      "pc3": -0.4558,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1937,
+      "pc1": -0.6925,
+      "pc2": -0.6412,
+      "pc3": -0.5837,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1942,
+      "pc1": -1.481,
+      "pc2": -0.5707,
+      "pc3": -0.5111,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1953,
+      "pc1": -0.2843,
+      "pc2": -0.7887,
+      "pc3": -1.0639,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1960,
+      "pc1": 0.384,
+      "pc2": 0.8929,
+      "pc3": 0.5763,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1969,
+      "pc1": 0.9607,
+      "pc2": 0.4749,
+      "pc3": 1.0765,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1975,
+      "pc1": 1.2054,
+      "pc2": -0.0689,
+      "pc3": 0.924,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 1985,
+      "pc1": -0.3551,
+      "pc2": -0.7214,
+      "pc3": 0.1592,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 1995,
+      "pc1": 1.0752,
+      "pc2": -0.0408,
+      "pc3": 0.6359,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2019,
+      "pc1": -1.6287,
+      "pc2": -0.7253,
+      "pc3": -1.1659,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2030,
+      "pc1": -0.448,
+      "pc2": 0.7457,
+      "pc3": 0.2454,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2036,
+      "pc1": -1.6196,
+      "pc2": -0.3342,
+      "pc3": -1.0554,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2042,
+      "pc1": 0.7061,
+      "pc2": 0.5036,
+      "pc3": 0.1752,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2050,
+      "pc1": 0.4157,
+      "pc2": -0.0062,
+      "pc3": 0.4108,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2056,
+      "pc1": 0.1895,
+      "pc2": 0.9245,
+      "pc3": -1.0465,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2064,
+      "pc1": -0.1193,
+      "pc2": 1.6086,
+      "pc3": -0.7764,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2067,
+      "pc1": -0.0971,
+      "pc2": 0.4082,
+      "pc3": 1.7578,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2082,
+      "pc1": -1.645,
+      "pc2": 2.4557,
+      "pc3": 0.452,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2094,
+      "pc1": 0.7163,
+      "pc2": -0.1073,
+      "pc3": -0.0537,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2100,
+      "pc1": 0.7225,
+      "pc2": -1.1205,
+      "pc3": 0.1944,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2121,
+      "pc1": -0.2673,
+      "pc2": -0.169,
+      "pc3": 0.4544,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2132,
+      "pc1": 1.4465,
+      "pc2": -0.2506,
+      "pc3": -0.3568,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2149,
+      "pc1": -0.1132,
+      "pc2": 1.9913,
+      "pc3": 0.2252,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2163,
+      "pc1": 0.807,
+      "pc2": 1.7663,
+      "pc3": -0.2756,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2169,
+      "pc1": -0.1122,
+      "pc2": 1.1874,
+      "pc3": 1.2884,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2172,
+      "pc1": 0.2189,
+      "pc2": -0.0514,
+      "pc3": -1.0718,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2188,
+      "pc1": 1.2296,
+      "pc2": -1.5324,
+      "pc3": -0.7318,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2196,
+      "pc1": -0.1085,
+      "pc2": 1.1185,
+      "pc3": 0.6426,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2198,
+      "pc1": -1.6098,
+      "pc2": 0.2139,
+      "pc3": 0.9269,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2208,
+      "pc1": 1.5342,
+      "pc2": 0.3076,
+      "pc3": -0.8733,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2210,
+      "pc1": 0.7255,
+      "pc2": 0.8296,
+      "pc3": -1.9354,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2213,
+      "pc1": -0.2151,
+      "pc2": -0.0133,
+      "pc3": 1.3785,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2226,
+      "pc1": 0.3451,
+      "pc2": 0.5449,
+      "pc3": 0.1193,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2234,
+      "pc1": 0.8489,
+      "pc2": 0.3323,
+      "pc3": -0.1785,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2238,
+      "pc1": -0.2216,
+      "pc2": -0.1093,
+      "pc3": -0.1331,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2243,
+      "pc1": -1.5004,
+      "pc2": -0.4059,
+      "pc3": 0.3807,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2251,
+      "pc1": 0.1454,
+      "pc2": -0.583,
+      "pc3": -0.6473,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2262,
+      "pc1": -0.3563,
+      "pc2": 0.4464,
+      "pc3": 0.7999,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2279,
+      "pc1": -0.1707,
+      "pc2": 0.35,
+      "pc3": -0.3341,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2284,
+      "pc1": -1.507,
+      "pc2": -0.2963,
+      "pc3": 1.2285,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2295,
+      "pc1": -0.0666,
+      "pc2": -0.4209,
+      "pc3": -0.4494,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2299,
+      "pc1": -0.388,
+      "pc2": 0.6976,
+      "pc3": 1.2501,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2304,
+      "pc1": -1.3529,
+      "pc2": 0.1808,
+      "pc3": -0.0099,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2315,
+      "pc1": 1.2415,
+      "pc2": -0.3342,
+      "pc3": 0.1969,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2327,
+      "pc1": -1.1083,
+      "pc2": 0.5348,
+      "pc3": 0.5964,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2341,
+      "pc1": 2.3294,
+      "pc2": -1.1606,
+      "pc3": 0.223,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2350,
+      "pc1": -2.7608,
+      "pc2": -0.5365,
+      "pc3": 0.6343,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2358,
+      "pc1": -0.1767,
+      "pc2": -0.3124,
+      "pc3": 0.1475,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2366,
+      "pc1": -0.0441,
+      "pc2": 0.6921,
+      "pc3": -0.0508,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2386,
+      "pc1": 0.7978,
+      "pc2": 0.2626,
+      "pc3": 0.1427,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2391,
+      "pc1": 1.4666,
+      "pc2": -0.6723,
+      "pc3": -0.6856,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2414,
+      "pc1": -0.7056,
+      "pc2": 0.8701,
+      "pc3": 0.1228,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2418,
+      "pc1": 0.2062,
+      "pc2": -0.8134,
+      "pc3": -1.6272,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2441,
+      "pc1": -0.2887,
+      "pc2": -0.4531,
+      "pc3": 0.3977,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2451,
+      "pc1": -0.1083,
+      "pc2": -0.0891,
+      "pc3": -0.3098,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2456,
+      "pc1": 0.867,
+      "pc2": -1.2583,
+      "pc3": -0.3273,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2460,
+      "pc1": -0.204,
+      "pc2": 1.4889,
+      "pc3": 1.0111,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2473,
+      "pc1": 0.113,
+      "pc2": -3.195,
+      "pc3": -0.5488,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2480,
+      "pc1": 0.7712,
+      "pc2": 1.587,
+      "pc3": 1.5076,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2487,
+      "pc1": -0.3014,
+      "pc2": 1.881,
+      "pc3": 1.1033,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2489,
+      "pc1": -0.0606,
+      "pc2": 1.0439,
+      "pc3": -0.1966,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2494,
+      "pc1": 0.7893,
+      "pc2": -0.728,
+      "pc3": -0.2617,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2537,
+      "pc1": -0.6951,
+      "pc2": -1.5449,
+      "pc3": -1.0696,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2544,
+      "pc1": 0.2111,
+      "pc2": 0.0665,
+      "pc3": 0.8126,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2549,
+      "pc1": -0.1796,
+      "pc2": 0.0382,
+      "pc3": 0.1068,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2555,
+      "pc1": -0.1901,
+      "pc2": -1.3394,
+      "pc3": -1.0667,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2558,
+      "pc1": 0.1213,
+      "pc2": -0.6006,
+      "pc3": -0.1208,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2584,
+      "pc1": -1.3956,
+      "pc2": 1.1786,
+      "pc3": 0.2298,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2593,
+      "pc1": 0.4881,
+      "pc2": 0.3188,
+      "pc3": 1.0343,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2596,
+      "pc1": -0.0325,
+      "pc2": -0.3069,
+      "pc3": -0.6405,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2603,
+      "pc1": 0.0676,
+      "pc2": -0.4561,
+      "pc3": -0.1366,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2613,
+      "pc1": 0.0573,
+      "pc2": 0.6081,
+      "pc3": 1.4004,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2623,
+      "pc1": -1.1015,
+      "pc2": 2.3339,
+      "pc3": 0.2732,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2639,
+      "pc1": 0.0431,
+      "pc2": 1.1523,
+      "pc3": 0.3108,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2647,
+      "pc1": 0.9528,
+      "pc2": 1.3436,
+      "pc3": 1.7962,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2655,
+      "pc1": 0.0205,
+      "pc2": -2.513,
+      "pc3": -0.6347,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2660,
+      "pc1": -1.65,
+      "pc2": 1.5749,
+      "pc3": 0.6329,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2665,
+      "pc1": -0.108,
+      "pc2": 0.1313,
+      "pc3": -0.3166,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2670,
+      "pc1": 0.4098,
+      "pc2": 2.4543,
+      "pc3": 1.2834,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2675,
+      "pc1": 0.325,
+      "pc2": 0.8161,
+      "pc3": -0.2721,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2683,
+      "pc1": -0.0689,
+      "pc2": 0.3433,
+      "pc3": 0.6034,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2685,
+      "pc1": 0.1229,
+      "pc2": 0.9795,
+      "pc3": 0.7937,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2706,
+      "pc1": 0.7499,
+      "pc2": 0.403,
+      "pc3": -0.5278,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2710,
+      "pc1": 1.6614,
+      "pc2": -1.0749,
+      "pc3": -0.113,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2716,
+      "pc1": -1.552,
+      "pc2": 0.109,
+      "pc3": -0.5796,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2719,
+      "pc1": -3.302,
+      "pc2": 1.5922,
+      "pc3": -0.3294,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2722,
+      "pc1": -0.8577,
+      "pc2": 1.7305,
+      "pc3": 0.4692,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2732,
+      "pc1": 1.6642,
+      "pc2": -0.3704,
+      "pc3": -0.4585,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2736,
+      "pc1": 0.1421,
+      "pc2": -1.9339,
+      "pc3": -0.4324,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2747,
+      "pc1": 2.396,
+      "pc2": -0.3044,
+      "pc3": 1.1141,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2753,
+      "pc1": -0.2751,
+      "pc2": -0.77,
+      "pc3": -0.4095,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2756,
+      "pc1": -0.112,
+      "pc2": -1.0193,
+      "pc3": 0.4217,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2758,
+      "pc1": -0.4003,
+      "pc2": -0.4632,
+      "pc3": -0.887,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2763,
+      "pc1": -0.0416,
+      "pc2": -0.4427,
+      "pc3": 0.5926,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2775,
+      "pc1": 0.8758,
+      "pc2": -2.1467,
+      "pc3": -1.7057,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2782,
+      "pc1": -0.2016,
+      "pc2": -0.4962,
+      "pc3": -0.2628,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2792,
+      "pc1": -0.0367,
+      "pc2": 0.0743,
+      "pc3": 0.8314,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2802,
+      "pc1": 1.595,
+      "pc2": -1.5732,
+      "pc3": -0.4781,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2807,
+      "pc1": -0.1025,
+      "pc2": 0.3059,
+      "pc3": 1.1825,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2821,
+      "pc1": -0.8816,
+      "pc2": 2.3237,
+      "pc3": 1.3867,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2831,
+      "pc1": -0.2735,
+      "pc2": -1.6749,
+      "pc3": -1.1794,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 2841,
+      "pc1": 0.8115,
+      "pc2": 0.5905,
+      "pc3": 0.9408,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2848,
+      "pc1": 1.5454,
+      "pc2": -0.4106,
+      "pc3": -0.3141,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 2869,
+      "pc1": 0.6853,
+      "pc2": 0.4538,
+      "pc3": 0.1066,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2875,
+      "pc1": -0.1272,
+      "pc2": -0.6729,
+      "pc3": -0.2732,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2881,
+      "pc1": -0.4142,
+      "pc2": -1.2332,
+      "pc3": 0.2128,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2887,
+      "pc1": -1.505,
+      "pc2": 0.4559,
+      "pc3": 0.6708,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2891,
+      "pc1": -0.8759,
+      "pc2": -2.4561,
+      "pc3": 0.1897,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2896,
+      "pc1": -0.2698,
+      "pc2": 0.0495,
+      "pc3": -0.3755,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2912,
+      "pc1": 2.1063,
+      "pc2": -1.9996,
+      "pc3": -1.495,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2915,
+      "pc1": -1.9486,
+      "pc2": -0.3005,
+      "pc3": 0.5412,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2925,
+      "pc1": 0.313,
+      "pc2": 2.4645,
+      "pc3": -1.186,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2939,
+      "pc1": 1.172,
+      "pc2": -1.0012,
+      "pc3": -0.5177,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2952,
+      "pc1": 1.1004,
+      "pc2": -0.6221,
+      "pc3": -0.6277,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2955,
+      "pc1": -0.2427,
+      "pc2": -0.1656,
+      "pc3": -0.0298,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2958,
+      "pc1": 0.7755,
+      "pc2": -0.0435,
+      "pc3": 0.0977,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2961,
+      "pc1": 2.3528,
+      "pc2": -0.5892,
+      "pc3": -0.8641,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 2965,
+      "pc1": -1.0439,
+      "pc2": 1.7283,
+      "pc3": 0.3513,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2980,
+      "pc1": -0.5311,
+      "pc2": -0.2457,
+      "pc3": 0.694,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2987,
+      "pc1": -0.4903,
+      "pc2": -1.7839,
+      "pc3": 1.5667,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 2997,
+      "pc1": 1.1617,
+      "pc2": 1.81,
+      "pc3": -1.0051,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 3002,
+      "pc1": -0.1015,
+      "pc2": 0.5394,
+      "pc3": 0.4008,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 3008,
+      "pc1": 0.1843,
+      "pc2": 0.9604,
+      "pc3": -1.5558,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 3012,
+      "pc1": 2.8852,
+      "pc2": -0.2631,
+      "pc3": -1.381,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 3017,
+      "pc1": 0.174,
+      "pc2": 2.3627,
+      "pc3": -0.5169,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 3032,
+      "pc1": -1.3717,
+      "pc2": 0.5038,
+      "pc3": 0.0467,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 3045,
+      "pc1": 0.1166,
+      "pc2": -0.7517,
+      "pc3": 0.2356,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 3064,
+      "pc1": 0.0746,
+      "pc2": -0.251,
+      "pc3": -0.3721,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 3068,
+      "pc1": -0.9942,
+      "pc2": -0.518,
+      "pc3": 0.6589,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 3070,
+      "pc1": -0.9474,
+      "pc2": 0.1868,
+      "pc3": 0.4132,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 3087,
+      "pc1": -0.0872,
+      "pc2": -1.6275,
+      "pc3": 0.504,
+      "cluster": 1,
+      "potable": 0
+    },
+    {
+      "sample_id": 3113,
+      "pc1": -0.1059,
+      "pc2": 0.6769,
+      "pc3": 0.5696,
+      "cluster": 0,
+      "potable": 0
+    },
+    {
+      "sample_id": 3123,
+      "pc1": 0.038,
+      "pc2": 0.3917,
+      "pc3": 1.1633,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 3134,
+      "pc1": -0.6817,
+      "pc2": 0.6835,
+      "pc3": -1.008,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 3142,
+      "pc1": 0.0512,
+      "pc2": 1.0558,
+      "pc3": -2.5355,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 3162,
+      "pc1": -2.9447,
+      "pc2": 1.0719,
+      "pc3": -0.6181,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 3168,
+      "pc1": -0.033,
+      "pc2": -0.1289,
+      "pc3": 0.9978,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 3179,
+      "pc1": -0.1269,
+      "pc2": 0.7401,
+      "pc3": -2.6576,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 3196,
+      "pc1": -0.6957,
+      "pc2": -0.3249,
+      "pc3": -0.9668,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 3199,
+      "pc1": 0.2819,
+      "pc2": -0.0498,
+      "pc3": 0.1916,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 3205,
+      "pc1": 0.9972,
+      "pc2": 0.1354,
+      "pc3": 1.2678,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 3207,
+      "pc1": -1.5331,
+      "pc2": 0.4301,
+      "pc3": -2.2344,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 3220,
+      "pc1": 0.0704,
+      "pc2": -0.2951,
+      "pc3": -0.0902,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 3225,
+      "pc1": 0.6096,
+      "pc2": 0.2874,
+      "pc3": -1.4506,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 3232,
+      "pc1": 0.2549,
+      "pc2": -0.2745,
+      "pc3": 0.4778,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 3242,
+      "pc1": 1.219,
+      "pc2": -0.4003,
+      "pc3": 1.0889,
+      "cluster": 0,
+      "potable": 1
+    },
+    {
+      "sample_id": 3250,
+      "pc1": -0.4458,
+      "pc2": -0.3893,
+      "pc3": -1.6894,
+      "cluster": 1,
+      "potable": 1
+    },
+    {
+      "sample_id": 3255,
+      "pc1": 0.2677,
+      "pc2": -0.3447,
+      "pc3": 1.5027,
+      "cluster": 0,
+      "potable": 1
+    }
+  ],
+  "kmeans_sweep": [
+    {
+      "scaler": "StandardScaler",
+      "k": 2,
+      "inertia": 21613.851693546796,
+      "silhouette": 0.08269146967756166,
+      "calinski_harabasz": 238.15173432652693,
+      "davies_bouldin": 3.1649778549202834,
+      "min_cluster_size": 1149
+    },
+    {
+      "scaler": "StandardScaler",
+      "k": 3,
+      "inertia": 20233.34370279931,
+      "silhouette": 0.07704270888178408,
+      "calinski_harabasz": 216.4298609864099,
+      "davies_bouldin": 2.780883740268834,
+      "min_cluster_size": 780
+    },
+    {
+      "scaler": "StandardScaler",
+      "k": 4,
+      "inertia": 19258.82957815491,
+      "silhouette": 0.07409457946500879,
+      "calinski_harabasz": 195.65997263400766,
+      "davies_bouldin": 2.543328911020052,
+      "min_cluster_size": 597
+    },
+    {
+      "scaler": "StandardScaler",
+      "k": 5,
+      "inertia": 18418.451893766407,
+      "silhouette": 0.07556901933240341,
+      "calinski_harabasz": 183.20649079513402,
+      "davies_bouldin": 2.3596395626867652,
+      "min_cluster_size": 457
+    },
+    {
+      "scaler": "StandardScaler",
+      "k": 6,
+      "inertia": 17761.00386742382,
+      "silhouette": 0.07457024067973585,
+      "calinski_harabasz": 171.28374053735757,
+      "davies_bouldin": 2.225858874590727,
+      "min_cluster_size": 346
+    },
+    {
+      "scaler": "StandardScaler",
+      "k": 7,
+      "inertia": 17170.63000349831,
+      "silhouette": 0.07469948676210844,
+      "calinski_harabasz": 162.56134066762812,
+      "davies_bouldin": 2.152612660012077,
+      "min_cluster_size": 337
+    },
+    {
+      "scaler": "StandardScaler",
+      "k": 8,
+      "inertia": 16675.75409965417,
+      "silhouette": 0.07747852762749197,
+      "calinski_harabasz": 154.49196637682073,
+      "davies_bouldin": 2.0699529881376666,
+      "min_cluster_size": 233
+    },
+    {
+      "scaler": "MinMaxScaler",
+      "k": 2,
+      "inertia": 353.7120083586424,
+      "silhouette": 0.09563114963368362,
+      "calinski_harabasz": 281.88691975779824,
+      "davies_bouldin": 2.9275883726679455,
+      "min_cluster_size": 1300
+    },
+    {
+      "scaler": "MinMaxScaler",
+      "k": 3,
+      "inertia": 326.95507884419055,
+      "silhouette": 0.0915550992000545,
+      "calinski_harabasz": 259.49945720253726,
+      "davies_bouldin": 2.526526647760439,
+      "min_cluster_size": 709
+    },
+    {
+      "scaler": "MinMaxScaler",
+      "k": 4,
+      "inertia": 307.2720368840121,
+      "silhouette": 0.0895126982546068,
+      "calinski_harabasz": 239.87002009553424,
+      "davies_bouldin": 2.30712470213533,
+      "min_cluster_size": 521
+    },
+    {
+      "scaler": "MinMaxScaler",
+      "k": 5,
+      "inertia": 293.32740869470064,
+      "silhouette": 0.0871607547886214,
+      "calinski_harabasz": 219.46178418275662,
+      "davies_bouldin": 2.2266345528100486,
+      "min_cluster_size": 419
+    },
+    {
+      "scaler": "MinMaxScaler",
+      "k": 6,
+      "inertia": 282.579389545114,
+      "silhouette": 0.08558446320753117,
+      "calinski_harabasz": 202.06056635260109,
+      "davies_bouldin": 2.1387202495310667,
+      "min_cluster_size": 364
+    },
+    {
+      "scaler": "MinMaxScaler",
+      "k": 7,
+      "inertia": 274.5422464154142,
+      "silhouette": 0.08229452567069276,
+      "calinski_harabasz": 185.99854890033868,
+      "davies_bouldin": 2.128581251584666,
+      "min_cluster_size": 314
+    },
+    {
+      "scaler": "MinMaxScaler",
+      "k": 8,
+      "inertia": 266.8157371171086,
+      "silhouette": 0.0817230010260434,
+      "calinski_harabasz": 174.7846065829798,
+      "davies_bouldin": 2.1170119195230663,
+      "min_cluster_size": 281
+    },
+    {
+      "scaler": "RobustScaler",
+      "k": 2,
+      "inertia": 14398.988839709053,
+      "silhouette": 0.09705890581757057,
+      "calinski_harabasz": 320.8291378748568,
+      "davies_bouldin": 2.734668990369846,
+      "min_cluster_size": 1253
+    },
+    {
+      "scaler": "RobustScaler",
+      "k": 3,
+      "inertia": 13374.131514571873,
+      "silhouette": 0.08837067283456963,
+      "calinski_harabasz": 272.911321889922,
+      "davies_bouldin": 2.672139196197161,
+      "min_cluster_size": 557
+    },
+    {
+      "scaler": "RobustScaler",
+      "k": 4,
+      "inertia": 12600.808288572262,
+      "silhouette": 0.08882253740791811,
+      "calinski_harabasz": 246.54528196980795,
+      "davies_bouldin": 2.458957449059899,
+      "min_cluster_size": 378
+    },
+    {
+      "scaler": "RobustScaler",
+      "k": 5,
+      "inertia": 12000.21590044733,
+      "silhouette": 0.08240261941159335,
+      "calinski_harabasz": 226.80900502473204,
+      "davies_bouldin": 2.3690826885503395,
+      "min_cluster_size": 350
+    },
+    {
+      "scaler": "RobustScaler",
+      "k": 6,
+      "inertia": 11563.671134473034,
+      "silhouette": 0.07773744175386872,
+      "calinski_harabasz": 207.96095788484644,
+      "davies_bouldin": 2.266357257458405,
+      "min_cluster_size": 327
+    },
+    {
+      "scaler": "RobustScaler",
+      "k": 7,
+      "inertia": 11204.46665321035,
+      "silhouette": 0.07502909539659208,
+      "calinski_harabasz": 192.75210573291,
+      "davies_bouldin": 2.221237258636062,
+      "min_cluster_size": 281
+    },
+    {
+      "scaler": "RobustScaler",
+      "k": 8,
+      "inertia": 10877.891772227385,
+      "silhouette": 0.07258495098167222,
+      "calinski_harabasz": 181.3116121656895,
+      "davies_bouldin": 2.112186141125925,
+      "min_cluster_size": 279
+    }
+  ],
+  "hierarchical_comparison": [
+    {
+      "linkage": "ward",
+      "k": 2,
+      "silhouette": 0.07114104275974872,
+      "calinski_harabasz": 200.33569167160226,
+      "davies_bouldin": 3.3846859536862133,
+      "min_cluster_size": 1026
+    },
+    {
+      "linkage": "ward",
+      "k": 3,
+      "silhouette": 0.04714513771497071,
+      "calinski_harabasz": 170.74826100076774,
+      "davies_bouldin": 3.4500264813203643,
+      "min_cluster_size": 471
+    },
+    {
+      "linkage": "ward",
+      "k": 4,
+      "silhouette": 0.04953381278960561,
+      "calinski_harabasz": 159.91682255724004,
+      "davies_bouldin": 3.04819934597737,
+      "min_cluster_size": 205
+    },
+    {
+      "linkage": "average",
+      "k": 2,
+      "silhouette": 0.4048735889076858,
+      "calinski_harabasz": 4.648258763464471,
+      "davies_bouldin": 0.441992140324873,
+      "min_cluster_size": 1
+    },
+    {
+      "linkage": "average",
+      "k": 3,
+      "silhouette": 0.35927288558730713,
+      "calinski_harabasz": 5.772999132124143,
+      "davies_bouldin": 0.8524683160215657,
+      "min_cluster_size": 1
+    },
+    {
+      "linkage": "average",
+      "k": 4,
+      "silhouette": 0.30662088212520777,
+      "calinski_harabasz": 19.951628577932663,
+      "davies_bouldin": 0.9848600952693402,
+      "min_cluster_size": 1
+    }
+  ],
+  "divisive_comparison": [
+    {
+      "strategy": "Divisive Top-Down Bisection",
+      "k": 2,
+      "silhouette": 0.09705890581757057,
+      "calinski_harabasz": 320.8291378748568,
+      "davies_bouldin": 2.734668990369846,
+      "min_cluster_size": 1253
+    },
+    {
+      "strategy": "Divisive Top-Down Bisection",
+      "k": 3,
+      "silhouette": 0.07886589178574582,
+      "calinski_harabasz": 260.26918069004347,
+      "davies_bouldin": 2.730113582654056,
+      "min_cluster_size": 478
+    },
+    {
+      "strategy": "Divisive Top-Down Bisection",
+      "k": 4,
+      "silhouette": 0.07785626607003351,
+      "calinski_harabasz": 234.28260890667912,
+      "davies_bouldin": 2.6111343455999982,
+      "min_cluster_size": 430
+    }
+  ],
+  "dbscan_comparison": [
+    {
+      "eps": 1.5,
+      "min_samples": 10,
+      "clusters_found": 1,
+      "noise_fraction": 0.5767175572519084,
+      "silhouette_excluding_noise": null
+    },
+    {
+      "eps": 1.8,
+      "min_samples": 10,
+      "clusters_found": 1,
+      "noise_fraction": 0.26183206106870227,
+      "silhouette_excluding_noise": null
+    },
+    {
+      "eps": 2.1,
+      "min_samples": 10,
+      "clusters_found": 1,
+      "noise_fraction": 0.10038167938931297,
+      "silhouette_excluding_noise": null
+    },
+    {
+      "eps": 2.4,
+      "min_samples": 10,
+      "clusters_found": 1,
+      "noise_fraction": 0.03816793893129771,
+      "silhouette_excluding_noise": null
+    }
+  ],
+  "apriori_association_mining": {
+    "engine": "mlxtend.frequent_patterns.apriori",
+    "min_support": 0.03,
+    "min_confidence": 0.5,
+    "frequent_itemsets_count": 319,
+    "closed_itemsets_count": 319,
+    "rules_count": 51,
+    "top_itemsets": [
+      {
+        "itemset": "Potability=0 & Solids=Low & ph=High",
+        "length": 3,
+        "support": 0.0466
+      },
+      {
+        "itemset": "Chloramines=High & Potability=0 & Turbidity=High",
+        "length": 3,
+        "support": 0.0447
+      },
+      {
+        "itemset": "Hardness=High & Potability=0 & ph=High",
+        "length": 3,
+        "support": 0.0443
+      },
+      {
+        "itemset": "Conductivity=High & Potability=0 & Turbidity=High",
+        "length": 3,
+        "support": 0.0435
+      },
+      {
+        "itemset": "Hardness=Low & Potability=0 & ph=Low",
+        "length": 3,
+        "support": 0.0431
+      },
+      {
+        "itemset": "Chloramines=Low & Potability=0 & ph=High",
+        "length": 3,
+        "support": 0.0427
+      },
+      {
+        "itemset": "Conductivity=High & Potability=0 & Solids=Low",
+        "length": 3,
+        "support": 0.0427
+      },
+      {
+        "itemset": "Potability=0 & Solids=High & ph=Low",
+        "length": 3,
+        "support": 0.0427
+      },
+      {
+        "itemset": "Chloramines=High & Potability=0 & ph=Low",
+        "length": 3,
+        "support": 0.042
+      },
+      {
+        "itemset": "Conductivity=High & Hardness=Low & Potability=0",
+        "length": 3,
+        "support": 0.042
+      },
+      {
+        "itemset": "Hardness=High & Potability=0 & Turbidity=Low",
+        "length": 3,
+        "support": 0.0416
+      },
+      {
+        "itemset": "Potability=1 & Solids=High & Sulfate=Low",
+        "length": 3,
+        "support": 0.0416
+      },
+      {
+        "itemset": "Conductivity=High & Organic_carbon=High & Potability=0",
+        "length": 3,
+        "support": 0.0408
+      },
+      {
+        "itemset": "Chloramines=High & Potability=0 & Solids=Low",
+        "length": 3,
+        "support": 0.0401
+      },
+      {
+        "itemset": "Chloramines=Low & Hardness=High & Potability=0",
+        "length": 3,
+        "support": 0.0401
+      },
+      {
+        "itemset": "Conductivity=Low & Organic_carbon=High & Potability=0",
+        "length": 3,
+        "support": 0.0401
+      },
+      {
+        "itemset": "Organic_carbon=Low & Potability=0 & Solids=Low",
+        "length": 3,
+        "support": 0.0401
+      },
+      {
+        "itemset": "Hardness=Low & Organic_carbon=Low & Potability=0",
+        "length": 3,
+        "support": 0.0397
+      },
+      {
+        "itemset": "Organic_carbon=High & Potability=0 & Solids=Low",
+        "length": 3,
+        "support": 0.0397
+      },
+      {
+        "itemset": "Potability=0 & Solids=High & Turbidity=Low",
+        "length": 3,
+        "support": 0.0397
+      },
+      {
+        "itemset": "Potability=0 & Solids=Low & Trihalomethanes=High",
+        "length": 3,
+        "support": 0.0397
+      },
+      {
+        "itemset": "Potability=0 & Solids=Low & Turbidity=Low",
+        "length": 3,
+        "support": 0.0397
+      },
+      {
+        "itemset": "Organic_carbon=Low & Potability=0 & ph=Low",
+        "length": 3,
+        "support": 0.0393
+      },
+      {
+        "itemset": "Chloramines=High & Hardness=High & Potability=0",
+        "length": 3,
+        "support": 0.0389
+      },
+      {
+        "itemset": "Chloramines=Low & Potability=0 & Trihalomethanes=Low",
+        "length": 3,
+        "support": 0.0389
+      },
+      {
+        "itemset": "Hardness=High & Potability=0 & Solids=Low",
+        "length": 3,
+        "support": 0.0389
+      },
+      {
+        "itemset": "Hardness=High & Potability=0 & Trihalomethanes=Low",
+        "length": 3,
+        "support": 0.0389
+      },
+      {
+        "itemset": "Chloramines=High & Organic_carbon=Low & Potability=0",
+        "length": 3,
+        "support": 0.0385
+      },
+      {
+        "itemset": "Potability=0 & Trihalomethanes=High & Turbidity=Low",
+        "length": 3,
+        "support": 0.0385
+      },
+      {
+        "itemset": "Potability=0 & Turbidity=High & ph=Low",
+        "length": 3,
+        "support": 0.0385
+      },
+      {
+        "itemset": "Potability=0 & Turbidity=Low & ph=High",
+        "length": 3,
+        "support": 0.0385
+      },
+      {
+        "itemset": "Chloramines=Low & Organic_carbon=Low & Potability=0",
+        "length": 3,
+        "support": 0.0382
+      },
+      {
+        "itemset": "Conductivity=High & Organic_carbon=Low & Potability=0",
+        "length": 3,
+        "support": 0.0382
+      },
+      {
+        "itemset": "Hardness=Low & Organic_carbon=High & Potability=0",
+        "length": 3,
+        "support": 0.0382
+      },
+      {
+        "itemset": "Organic_carbon=High & Potability=0 & Solids=High",
+        "length": 3,
+        "support": 0.0382
+      },
+      {
+        "itemset": "Chloramines=High & Conductivity=Low & Potability=0",
+        "length": 3,
+        "support": 0.0378
+      },
+      {
+        "itemset": "Chloramines=High & Organic_carbon=High & Potability=0",
+        "length": 3,
+        "support": 0.0378
+      },
+      {
+        "itemset": "Chloramines=Low & Potability=1 & Solids=High",
+        "length": 3,
+        "support": 0.0378
+      },
+      {
+        "itemset": "Conductivity=Low & Potability=0 & Solids=High",
+        "length": 3,
+        "support": 0.0378
+      },
+      {
+        "itemset": "Hardness=Low & Potability=0 & Sulfate=High",
+        "length": 3,
+        "support": 0.0378
+      }
+    ],
+    "top_rules": [
+      {
+        "antecedent": "Solids=High & Sulfate=Low",
+        "consequent": "Potability=1",
+        "support": 0.0416,
+        "confidence": 0.6158,
+        "lift": 1.5787,
+        "conviction": 1.5876
+      },
+      {
+        "antecedent": "Chloramines=Low & Sulfate=Low",
+        "consequent": "Potability=1",
+        "support": 0.0347,
+        "confidence": 0.5759,
+        "lift": 1.4765,
+        "conviction": 1.4383
+      },
+      {
+        "antecedent": "Solids=Low & Sulfate=High",
+        "consequent": "Potability=1",
+        "support": 0.0336,
+        "confidence": 0.5399,
+        "lift": 1.384,
+        "conviction": 1.3256
+      },
+      {
+        "antecedent": "Chloramines=Low & Solids=High",
+        "consequent": "Potability=1",
+        "support": 0.0378,
+        "confidence": 0.5211,
+        "lift": 1.3358,
+        "conviction": 1.2735
+      },
+      {
+        "antecedent": "Sulfate=High & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0313,
+        "confidence": 0.8039,
+        "lift": 1.3181,
+        "conviction": 1.9894
+      },
+      {
+        "antecedent": "Sulfate=Low & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0328,
+        "confidence": 0.7963,
+        "lift": 1.3056,
+        "conviction": 1.9149
+      },
+      {
+        "antecedent": "Chloramines=Low & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0427,
+        "confidence": 0.7467,
+        "lift": 1.2242,
+        "conviction": 1.5398
+      },
+      {
+        "antecedent": "Solids=Low & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0466,
+        "confidence": 0.7394,
+        "lift": 1.2123,
+        "conviction": 1.4968
+      },
+      {
+        "antecedent": "Solids=High & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0427,
+        "confidence": 0.7226,
+        "lift": 1.1847,
+        "conviction": 1.4061
+      },
+      {
+        "antecedent": "Chloramines=High & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.042,
+        "confidence": 0.7097,
+        "lift": 1.1636,
+        "conviction": 1.3436
+      },
+      {
+        "antecedent": "Turbidity=High & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0385,
+        "confidence": 0.7014,
+        "lift": 1.15,
+        "conviction": 1.3063
+      },
+      {
+        "antecedent": "Hardness=High & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0443,
+        "confidence": 0.6905,
+        "lift": 1.1321,
+        "conviction": 1.2602
+      },
+      {
+        "antecedent": "Organic_carbon=High & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0378,
+        "confidence": 0.6781,
+        "lift": 1.1117,
+        "conviction": 1.2117
+      },
+      {
+        "antecedent": "Chloramines=High & Turbidity=High",
+        "consequent": "Potability=0",
+        "support": 0.0447,
+        "confidence": 0.6763,
+        "lift": 1.1088,
+        "conviction": 1.2051
+      },
+      {
+        "antecedent": "Trihalomethanes=Low & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0351,
+        "confidence": 0.6715,
+        "lift": 1.101,
+        "conviction": 1.1876
+      },
+      {
+        "antecedent": "Chloramines=Low & Solids=Low",
+        "consequent": "Potability=0",
+        "support": 0.0359,
+        "confidence": 0.662,
+        "lift": 1.0853,
+        "conviction": 1.154
+      },
+      {
+        "antecedent": "Organic_carbon=Low & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0393,
+        "confidence": 0.6561,
+        "lift": 1.0756,
+        "conviction": 1.1341
+      },
+      {
+        "antecedent": "Trihalomethanes=High & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0332,
+        "confidence": 0.6541,
+        "lift": 1.0725,
+        "conviction": 1.1278
+      },
+      {
+        "antecedent": "Organic_carbon=High & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0324,
+        "confidence": 0.6538,
+        "lift": 1.072,
+        "conviction": 1.1269
+      },
+      {
+        "antecedent": "Conductivity=High & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0366,
+        "confidence": 0.6531,
+        "lift": 1.0707,
+        "conviction": 1.1243
+      },
+      {
+        "antecedent": "Turbidity=Low & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0385,
+        "confidence": 0.6516,
+        "lift": 1.0684,
+        "conviction": 1.1197
+      },
+      {
+        "antecedent": "Conductivity=High & Turbidity=High",
+        "consequent": "Potability=0",
+        "support": 0.0435,
+        "confidence": 0.6514,
+        "lift": 1.068,
+        "conviction": 1.1191
+      },
+      {
+        "antecedent": "Organic_carbon=High & Trihalomethanes=Low",
+        "consequent": "Potability=0",
+        "support": 0.0378,
+        "confidence": 0.6513,
+        "lift": 1.0679,
+        "conviction": 1.1187
+      },
+      {
+        "antecedent": "Turbidity=High & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0321,
+        "confidence": 0.6512,
+        "lift": 1.0676,
+        "conviction": 1.1182
+      },
+      {
+        "antecedent": "Solids=Low & Trihalomethanes=High",
+        "consequent": "Potability=0",
+        "support": 0.0397,
+        "confidence": 0.65,
+        "lift": 1.0657,
+        "conviction": 1.1145
+      },
+      {
+        "antecedent": "Hardness=Low & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0431,
+        "confidence": 0.6494,
+        "lift": 1.0648,
+        "conviction": 1.1127
+      },
+      {
+        "antecedent": "Conductivity=Low & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0359,
+        "confidence": 0.6483,
+        "lift": 1.0629,
+        "conviction": 1.109
+      },
+      {
+        "antecedent": "ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.1382,
+        "confidence": 0.6476,
+        "lift": 1.0617,
+        "conviction": 1.1069
+      },
+      {
+        "antecedent": "Conductivity=High & Solids=Low",
+        "consequent": "Potability=0",
+        "support": 0.0427,
+        "confidence": 0.6474,
+        "lift": 1.0614,
+        "conviction": 1.1063
+      },
+      {
+        "antecedent": "Conductivity=Low & ph=High",
+        "consequent": "Potability=0",
+        "support": 0.0321,
+        "confidence": 0.6462,
+        "lift": 1.0594,
+        "conviction": 1.1024
+      },
+      {
+        "antecedent": "Hardness=Low & Organic_carbon=Low",
+        "consequent": "Potability=0",
+        "support": 0.0397,
+        "confidence": 0.646,
+        "lift": 1.0591,
+        "conviction": 1.1018
+      },
+      {
+        "antecedent": "Organic_carbon=High & Solids=Low",
+        "consequent": "Potability=0",
+        "support": 0.0397,
+        "confidence": 0.642,
+        "lift": 1.0526,
+        "conviction": 1.0895
+      },
+      {
+        "antecedent": "Conductivity=Low & Trihalomethanes=High",
+        "consequent": "Potability=0",
+        "support": 0.0374,
+        "confidence": 0.6405,
+        "lift": 1.0502,
+        "conviction": 1.0851
+      },
+      {
+        "antecedent": "ph=High",
+        "consequent": "Potability=0",
+        "support": 0.1366,
+        "confidence": 0.6404,
+        "lift": 1.05,
+        "conviction": 1.0848
+      },
+      {
+        "antecedent": "Trihalomethanes=Low & Turbidity=Low",
+        "consequent": "Potability=0",
+        "support": 0.0332,
+        "confidence": 0.6397,
+        "lift": 1.0488,
+        "conviction": 1.0827
+      },
+      {
+        "antecedent": "Conductivity=High & Organic_carbon=Low",
+        "consequent": "Potability=0",
+        "support": 0.0382,
+        "confidence": 0.6369,
+        "lift": 1.0443,
+        "conviction": 1.0744
+      },
+      {
+        "antecedent": "Hardness=High & Sulfate=Low",
+        "consequent": "Potability=0",
+        "support": 0.0351,
+        "confidence": 0.6345,
+        "lift": 1.0403,
+        "conviction": 1.0672
+      },
+      {
+        "antecedent": "Chloramines=High & Organic_carbon=High",
+        "consequent": "Potability=0",
+        "support": 0.0378,
+        "confidence": 0.6306,
+        "lift": 1.0339,
+        "conviction": 1.0559
+      },
+      {
+        "antecedent": "Organic_carbon=High & Trihalomethanes=High",
+        "consequent": "Potability=0",
+        "support": 0.0378,
+        "confidence": 0.6306,
+        "lift": 1.0339,
+        "conviction": 1.0559
+      },
+      {
+        "antecedent": "Organic_carbon=High & Turbidity=High",
+        "consequent": "Potability=0",
+        "support": 0.0351,
+        "confidence": 0.6301,
+        "lift": 1.0331,
+        "conviction": 1.0547
+      },
+      {
+        "antecedent": "Solids=Low & Turbidity=High",
+        "consequent": "Potability=0",
+        "support": 0.0344,
+        "confidence": 0.6294,
+        "lift": 1.0319,
+        "conviction": 1.0525
+      },
+      {
+        "antecedent": "Hardness=Low & Organic_carbon=High",
+        "consequent": "Potability=0",
+        "support": 0.0382,
+        "confidence": 0.6289,
+        "lift": 1.0312,
+        "conviction": 1.0512
+      },
+      {
+        "antecedent": "Conductivity=Low & Organic_carbon=High",
+        "consequent": "Potability=0",
+        "support": 0.0401,
+        "confidence": 0.6287,
+        "lift": 1.0309,
+        "conviction": 1.0507
+      },
+      {
+        "antecedent": "Organic_carbon=High & Turbidity=Low",
+        "consequent": "Potability=0",
+        "support": 0.0374,
+        "confidence": 0.6282,
+        "lift": 1.03,
+        "conviction": 1.0492
+      },
+      {
+        "antecedent": "Hardness=High & Turbidity=Low",
+        "consequent": "Potability=0",
+        "support": 0.0416,
+        "confidence": 0.6264,
+        "lift": 1.0271,
+        "conviction": 1.0442
+      },
+      {
+        "antecedent": "Hardness=Low & Solids=Low",
+        "consequent": "Potability=0",
+        "support": 0.0363,
+        "confidence": 0.625,
+        "lift": 1.0247,
+        "conviction": 1.0402
+      },
+      {
+        "antecedent": "Organic_carbon=Low & Solids=Low",
+        "consequent": "Potability=0",
+        "support": 0.0401,
+        "confidence": 0.625,
+        "lift": 1.0247,
+        "conviction": 1.0402
+      },
+      {
+        "antecedent": "Solids=High & Trihalomethanes=Low",
+        "consequent": "Potability=0",
+        "support": 0.0366,
+        "confidence": 0.6234,
+        "lift": 1.0221,
+        "conviction": 1.0357
+      },
+      {
+        "antecedent": "Conductivity=High & Organic_carbon=High",
+        "consequent": "Potability=0",
+        "support": 0.0408,
+        "confidence": 0.6221,
+        "lift": 1.02,
+        "conviction": 1.0322
+      },
+      {
+        "antecedent": "Chloramines=Low & Trihalomethanes=Low",
+        "consequent": "Potability=0",
+        "support": 0.0389,
+        "confidence": 0.622,
+        "lift": 1.0197,
+        "conviction": 1.0318
+      },
+      {
+        "antecedent": "Trihalomethanes=High & ph=Low",
+        "consequent": "Potability=0",
+        "support": 0.0313,
+        "confidence": 0.6212,
+        "lift": 1.0185,
+        "conviction": 1.0298
+      }
+    ],
+    "causality_disclaimer": "Association rules indicate statistical co-occurrence across discretized quartiles, never chemical causality."
+  },
+  "cluster_profiles": {
+    "0": {
+      "cluster_id": 0,
+      "profile_name": "Profile 0: Elevated Sulfate & Elevated ph",
+      "sample_count_train": 1367,
+      "key_chemical_traits": [
+        "Higher Sulfate (median 358.26 vs 333.07 overall)",
+        "Higher ph (median 7.73 vs 7.04 overall)",
+        "Lower Solids (median 18337.46 vs 20866.34 overall)"
+      ],
+      "feature_medians": {
+        "ph": 7.726777974280626,
+        "Hardness": 196.55206780599016,
+        "Solids": 18337.46091630916,
+        "Chloramines": 7.173229426428975,
+        "Sulfate": 358.2609648969186,
+        "Conductivity": 425.288836697235,
+        "Organic_carbon": 14.383584700151289,
+        "Trihalomethanes": 65.3099573402043,
+        "Turbidity": 3.888235227107233
+      },
+      "contextual_train_potability_rate": 0.3913679590343819,
+      "labeling_note": "Descriptive statistical grouping only. Clusters are not labeled 'safe' or 'unsafe' without verified laboratory units and regulatory thresholds."
+    },
+    "1": {
+      "cluster_id": 1,
+      "profile_name": "Profile 1: Lower Sulfate & Lower ph",
+      "sample_count_train": 1253,
+      "key_chemical_traits": [
+        "Lower Sulfate (median 307.69 vs 333.07 overall)",
+        "Lower ph (median 6.42 vs 7.04 overall)",
+        "Higher Solids (median 24070.26 vs 20866.34 overall)"
+      ],
+      "feature_medians": {
+        "ph": 6.417716046874316,
+        "Hardness": 197.1426366030082,
+        "Solids": 24070.263650635432,
+        "Chloramines": 7.050046536157857,
+        "Sulfate": 307.6945220861755,
+        "Conductivity": 424.461151952724,
+        "Organic_carbon": 13.97408472536074,
+        "Trihalomethanes": 67.62335683270831,
+        "Turbidity": 4.067048744823668
+      },
+      "contextual_train_potability_rate": 0.38866719872306466,
+      "labeling_note": "Descriptive statistical grouping only. Clusters are not labeled 'safe' or 'unsafe' without verified laboratory units and regulatory thresholds."
+    }
+  },
+  "artifact_paths": {
+    "cluster_pipeline": "C:\\Users\\hemch\\Desktop\\jalrakshak\\artifacts\\member3_clusterer.joblib",
+    "cluster_profiles": "C:\\Users\\hemch\\Desktop\\jalrakshak\\artifacts\\cluster_profiles.json"
+  }
+}

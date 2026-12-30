@@ -1,0 +1,4945 @@
+{
+  "member": "Member 2 - Potability Classification & Anomaly Detection",
+  "features": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "selected_classifier": "BaggingClassifier",
+  "selection_criterion": "Highest 5-fold CV ROC-AUC on training split",
+  "decision_threshold": 0.49,
+  "cv_macro_f1_at_tuned_threshold": 0.6281507557343615,
+  "classifier_comparison": [
+    {
+      "model": "LogisticRegression",
+      "cv_roc_auc": 0.4978348081099172,
+      "cv_f1_macro": 0.4798192718945087,
+      "cv_f1_potable": 0.44268275291366405,
+      "test_roc_auc": 0.5403515624999999,
+      "test_f1_macro_at_05": 0.49398640445013065,
+      "test_f1_potable_at_05": 0.4669887278582931,
+      "test_precision_potable_at_05": 0.3972602739726027,
+      "test_recall_potable_at_05": 0.56640625,
+      "test_accuracy_at_05": 0.4954268292682927
+    },
+    {
+      "model": "DecisionTreePruned",
+      "cv_roc_auc": 0.6081402745888861,
+      "cv_f1_macro": 0.569192682987805,
+      "cv_f1_potable": 0.4616279692434766,
+      "test_roc_auc": 0.618115234375,
+      "test_f1_macro_at_05": 0.5755947048870309,
+      "test_f1_potable_at_05": 0.40609137055837563,
+      "test_precision_potable_at_05": 0.5797101449275363,
+      "test_recall_potable_at_05": 0.3125,
+      "test_accuracy_at_05": 0.6432926829268293
+    },
+    {
+      "model": "GaussianNB",
+      "cv_roc_auc": 0.5879407473288268,
+      "cv_f1_macro": 0.5554943755242819,
+      "cv_f1_potable": 0.3781193424270152,
+      "test_roc_auc": 0.60173828125,
+      "test_f1_macro_at_05": 0.5309801272307606,
+      "test_f1_potable_at_05": 0.33507853403141363,
+      "test_precision_potable_at_05": 0.5079365079365079,
+      "test_recall_potable_at_05": 0.25,
+      "test_accuracy_at_05": 0.6128048780487805
+    },
+    {
+      "model": "KNeighborsClassifier",
+      "cv_roc_auc": 0.6475190309847848,
+      "cv_f1_macro": 0.5591228442641271,
+      "cv_f1_potable": 0.3853599611684374,
+      "test_roc_auc": 0.617109375,
+      "test_f1_macro_at_05": 0.5450623455982087,
+      "test_f1_potable_at_05": 0.35989717223650386,
+      "test_precision_potable_at_05": 0.5263157894736842,
+      "test_recall_potable_at_05": 0.2734375,
+      "test_accuracy_at_05": 0.6204268292682927
+    },
+    {
+      "model": "BaggingClassifier",
+      "cv_roc_auc": 0.6905420606244256,
+      "cv_f1_macro": 0.6210811027829399,
+      "cv_f1_potable": 0.4976938374201206,
+      "test_roc_auc": 0.681103515625,
+      "test_f1_macro_at_05": 0.6103556692458165,
+      "test_f1_potable_at_05": 0.4755244755244755,
+      "test_precision_potable_at_05": 0.5895953757225434,
+      "test_recall_potable_at_05": 0.3984375,
+      "test_accuracy_at_05": 0.6570121951219512
+    },
+    {
+      "model": "RandomForestClassifier",
+      "cv_roc_auc": 0.6871140015089299,
+      "cv_f1_macro": 0.6118110966896261,
+      "cv_f1_potable": 0.46481093216242336,
+      "test_roc_auc": 0.661572265625,
+      "test_f1_macro_at_05": 0.5946152694407013,
+      "test_f1_potable_at_05": 0.43950617283950616,
+      "test_precision_potable_at_05": 0.5973154362416108,
+      "test_recall_potable_at_05": 0.34765625,
+      "test_accuracy_at_05": 0.6539634146341463
+    },
+    {
+      "model": "AdaBoostClassifier",
+      "cv_roc_auc": 0.5369172271276812,
+      "cv_f1_macro": 0.4902082444741523,
+      "cv_f1_potable": 0.2505651326695144,
+      "test_roc_auc": 0.5448046875,
+      "test_f1_macro_at_05": 0.47475979868842455,
+      "test_f1_potable_at_05": 0.20253164556962025,
+      "test_precision_potable_at_05": 0.5333333333333333,
+      "test_recall_potable_at_05": 0.125,
+      "test_accuracy_at_05": 0.6158536585365854
+    },
+    {
+      "model": "HistGradientBoostingClassifier",
+      "cv_roc_auc": 0.6631800364939157,
+      "cv_f1_macro": 0.6108377042905052,
+      "cv_f1_potable": 0.5226866169800354,
+      "test_roc_auc": 0.650185546875,
+      "test_f1_macro_at_05": 0.6084672926945727,
+      "test_f1_potable_at_05": 0.5081967213114754,
+      "test_precision_potable_at_05": 0.5344827586206896,
+      "test_recall_potable_at_05": 0.484375,
+      "test_accuracy_at_05": 0.6341463414634146
+    }
+  ],
+  "decision_tree_math": {
+    "parent_entropy": 0.96485,
+    "parent_gini": 0.47583,
+    "pruned_tree_depth": 8,
+    "pruned_tree_leaves": 23,
+    "ccp_alpha": 0.002,
+    "attribute_ranking": [
+      {
+        "feature": "Sulfate",
+        "information_gain": 0.00647,
+        "gini_gain": 0.00422,
+        "split_entropy": 0.95837
+      },
+      {
+        "feature": "ph",
+        "information_gain": 0.00336,
+        "gini_gain": 0.00222,
+        "split_entropy": 0.96149
+      },
+      {
+        "feature": "Hardness",
+        "information_gain": 0.00186,
+        "gini_gain": 0.00122,
+        "split_entropy": 0.96299
+      },
+      {
+        "feature": "Chloramines",
+        "information_gain": 0.00159,
+        "gini_gain": 0.00105,
+        "split_entropy": 0.96326
+      },
+      {
+        "feature": "Conductivity",
+        "information_gain": 0.00144,
+        "gini_gain": 0.00095,
+        "split_entropy": 0.96341
+      },
+      {
+        "feature": "Solids",
+        "information_gain": 0.00058,
+        "gini_gain": 0.00038,
+        "split_entropy": 0.96427
+      },
+      {
+        "feature": "Trihalomethanes",
+        "information_gain": 0.00038,
+        "gini_gain": 0.00025,
+        "split_entropy": 0.96447
+      },
+      {
+        "feature": "Turbidity",
+        "information_gain": 9e-05,
+        "gini_gain": 6e-05,
+        "split_entropy": 0.96476
+      },
+      {
+        "feature": "Organic_carbon",
+        "information_gain": 3e-05,
+        "gini_gain": 2e-05,
+        "split_entropy": 0.96482
+      }
+    ]
+  },
+  "bayes_theorem_demo": {
+    "prior_potable_1": 0.3901,
+    "prior_non_potable_0": 0.6099,
+    "feature_means_potable": {
+      "ph": 7.109,
+      "Hardness": 196.427,
+      "Solids": 22190.644,
+      "Chloramines": 7.151,
+      "Sulfate": 333.224,
+      "Conductivity": 428.183,
+      "Organic_carbon": 14.219,
+      "Trihalomethanes": 66.226,
+      "Turbidity": 3.975
+    },
+    "feature_means_non_potable": {
+      "ph": 7.074,
+      "Hardness": 196.581,
+      "Solids": 21694.556,
+      "Chloramines": 7.094,
+      "Sulfate": 334.489,
+      "Conductivity": 427.745,
+      "Organic_carbon": 14.307,
+      "Trihalomethanes": 66.088,
+      "Turbidity": 3.973
+    }
+  },
+  "global_feature_importance": {
+    "Sulfate": 0.12117187500000005,
+    "ph": 0.11396850585937508,
+    "Hardness": 0.048079833984375056,
+    "Solids": 0.03988037109375003,
+    "Chloramines": 0.03947021484374999,
+    "Organic_carbon": 0.005704345703125016,
+    "Trihalomethanes": -0.003666992187499968,
+    "Turbidity": -0.007133789062499937,
+    "Conductivity": -0.007337646484374932
+  },
+  "roc_curves_data": {
+    "LogisticRegression": {
+      "auc": 0.5404,
+      "points": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.015,
+          "tpr": 0.0508
+        },
+        {
+          "fpr": 0.03,
+          "tpr": 0.1055
+        },
+        {
+          "fpr": 0.055,
+          "tpr": 0.1289
+        },
+        {
+          "fpr": 0.085,
+          "tpr": 0.1484
+        },
+        {
+          "fpr": 0.1,
+          "tpr": 0.1758
+        },
+        {
+          "fpr": 0.1125,
+          "tpr": 0.1992
+        },
+        {
+          "fpr": 0.1275,
+          "tpr": 0.2383
+        },
+        {
+          "fpr": 0.1525,
+          "tpr": 0.2578
+        },
+        {
+          "fpr": 0.1975,
+          "tpr": 0.2812
+        },
+        {
+          "fpr": 0.2175,
+          "tpr": 0.3125
+        },
+        {
+          "fpr": 0.26,
+          "tpr": 0.3398
+        },
+        {
+          "fpr": 0.2775,
+          "tpr": 0.3633
+        },
+        {
+          "fpr": 0.305,
+          "tpr": 0.3828
+        },
+        {
+          "fpr": 0.32,
+          "tpr": 0.4102
+        },
+        {
+          "fpr": 0.365,
+          "tpr": 0.4258
+        },
+        {
+          "fpr": 0.3975,
+          "tpr": 0.4531
+        },
+        {
+          "fpr": 0.4275,
+          "tpr": 0.4688
+        },
+        {
+          "fpr": 0.47,
+          "tpr": 0.4961
+        },
+        {
+          "fpr": 0.4975,
+          "tpr": 0.5156
+        },
+        {
+          "fpr": 0.5225,
+          "tpr": 0.5469
+        },
+        {
+          "fpr": 0.55,
+          "tpr": 0.5742
+        },
+        {
+          "fpr": 0.5825,
+          "tpr": 0.6055
+        },
+        {
+          "fpr": 0.61,
+          "tpr": 0.6289
+        },
+        {
+          "fpr": 0.645,
+          "tpr": 0.6484
+        },
+        {
+          "fpr": 0.6725,
+          "tpr": 0.6641
+        },
+        {
+          "fpr": 0.6875,
+          "tpr": 0.6836
+        },
+        {
+          "fpr": 0.705,
+          "tpr": 0.707
+        },
+        {
+          "fpr": 0.7175,
+          "tpr": 0.7383
+        },
+        {
+          "fpr": 0.7425,
+          "tpr": 0.7578
+        },
+        {
+          "fpr": 0.76,
+          "tpr": 0.7773
+        },
+        {
+          "fpr": 0.7975,
+          "tpr": 0.7969
+        },
+        {
+          "fpr": 0.8225,
+          "tpr": 0.8359
+        },
+        {
+          "fpr": 0.8475,
+          "tpr": 0.8672
+        },
+        {
+          "fpr": 0.88,
+          "tpr": 0.8906
+        },
+        {
+          "fpr": 0.9025,
+          "tpr": 0.9102
+        },
+        {
+          "fpr": 0.92,
+          "tpr": 0.9336
+        },
+        {
+          "fpr": 0.9425,
+          "tpr": 0.9531
+        },
+        {
+          "fpr": 0.9775,
+          "tpr": 0.9727
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    "DecisionTreePruned": {
+      "auc": 0.6181,
+      "points": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0,
+          "tpr": 0.0156
+        },
+        {
+          "fpr": 0.0075,
+          "tpr": 0.0469
+        },
+        {
+          "fpr": 0.02,
+          "tpr": 0.0703
+        },
+        {
+          "fpr": 0.0375,
+          "tpr": 0.1211
+        },
+        {
+          "fpr": 0.0425,
+          "tpr": 0.1211
+        },
+        {
+          "fpr": 0.06,
+          "tpr": 0.168
+        },
+        {
+          "fpr": 0.09,
+          "tpr": 0.207
+        },
+        {
+          "fpr": 0.09,
+          "tpr": 0.2109
+        },
+        {
+          "fpr": 0.1425,
+          "tpr": 0.3086
+        },
+        {
+          "fpr": 0.145,
+          "tpr": 0.3125
+        },
+        {
+          "fpr": 0.245,
+          "tpr": 0.4023
+        },
+        {
+          "fpr": 0.7575,
+          "tpr": 0.8789
+        },
+        {
+          "fpr": 0.81,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.82,
+          "tpr": 0.9258
+        },
+        {
+          "fpr": 0.83,
+          "tpr": 0.9375
+        },
+        {
+          "fpr": 0.8575,
+          "tpr": 0.9414
+        },
+        {
+          "fpr": 0.895,
+          "tpr": 0.9531
+        },
+        {
+          "fpr": 0.9625,
+          "tpr": 0.9609
+        },
+        {
+          "fpr": 0.98,
+          "tpr": 0.9688
+        },
+        {
+          "fpr": 0.9975,
+          "tpr": 0.9844
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    "GaussianNB": {
+      "auc": 0.6017,
+      "points": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0125,
+          "tpr": 0.0469
+        },
+        {
+          "fpr": 0.0375,
+          "tpr": 0.082
+        },
+        {
+          "fpr": 0.0625,
+          "tpr": 0.1094
+        },
+        {
+          "fpr": 0.085,
+          "tpr": 0.1406
+        },
+        {
+          "fpr": 0.11,
+          "tpr": 0.1875
+        },
+        {
+          "fpr": 0.1475,
+          "tpr": 0.2109
+        },
+        {
+          "fpr": 0.1575,
+          "tpr": 0.2578
+        },
+        {
+          "fpr": 0.185,
+          "tpr": 0.2852
+        },
+        {
+          "fpr": 0.195,
+          "tpr": 0.3242
+        },
+        {
+          "fpr": 0.23,
+          "tpr": 0.3477
+        },
+        {
+          "fpr": 0.2525,
+          "tpr": 0.3945
+        },
+        {
+          "fpr": 0.27,
+          "tpr": 0.4297
+        },
+        {
+          "fpr": 0.2875,
+          "tpr": 0.4453
+        },
+        {
+          "fpr": 0.3,
+          "tpr": 0.4609
+        },
+        {
+          "fpr": 0.32,
+          "tpr": 0.5117
+        },
+        {
+          "fpr": 0.3375,
+          "tpr": 0.5312
+        },
+        {
+          "fpr": 0.365,
+          "tpr": 0.5469
+        },
+        {
+          "fpr": 0.395,
+          "tpr": 0.5625
+        },
+        {
+          "fpr": 0.41,
+          "tpr": 0.5859
+        },
+        {
+          "fpr": 0.4275,
+          "tpr": 0.6094
+        },
+        {
+          "fpr": 0.4525,
+          "tpr": 0.625
+        },
+        {
+          "fpr": 0.4975,
+          "tpr": 0.6602
+        },
+        {
+          "fpr": 0.5375,
+          "tpr": 0.6836
+        },
+        {
+          "fpr": 0.5625,
+          "tpr": 0.7031
+        },
+        {
+          "fpr": 0.6125,
+          "tpr": 0.7227
+        },
+        {
+          "fpr": 0.63,
+          "tpr": 0.7539
+        },
+        {
+          "fpr": 0.6575,
+          "tpr": 0.7734
+        },
+        {
+          "fpr": 0.7075,
+          "tpr": 0.7891
+        },
+        {
+          "fpr": 0.7425,
+          "tpr": 0.8047
+        },
+        {
+          "fpr": 0.755,
+          "tpr": 0.8164
+        },
+        {
+          "fpr": 0.785,
+          "tpr": 0.832
+        },
+        {
+          "fpr": 0.8,
+          "tpr": 0.8516
+        },
+        {
+          "fpr": 0.8075,
+          "tpr": 0.8711
+        },
+        {
+          "fpr": 0.8325,
+          "tpr": 0.9023
+        },
+        {
+          "fpr": 0.845,
+          "tpr": 0.918
+        },
+        {
+          "fpr": 0.8925,
+          "tpr": 0.9375
+        },
+        {
+          "fpr": 0.935,
+          "tpr": 0.9531
+        },
+        {
+          "fpr": 0.975,
+          "tpr": 0.9727
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    "KNeighborsClassifier": {
+      "auc": 0.6171,
+      "points": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.015,
+          "tpr": 0.0742
+        },
+        {
+          "fpr": 0.0225,
+          "tpr": 0.0977
+        },
+        {
+          "fpr": 0.0475,
+          "tpr": 0.1172
+        },
+        {
+          "fpr": 0.065,
+          "tpr": 0.1445
+        },
+        {
+          "fpr": 0.0825,
+          "tpr": 0.1797
+        },
+        {
+          "fpr": 0.0925,
+          "tpr": 0.1953
+        },
+        {
+          "fpr": 0.12,
+          "tpr": 0.2188
+        },
+        {
+          "fpr": 0.145,
+          "tpr": 0.2461
+        },
+        {
+          "fpr": 0.1625,
+          "tpr": 0.2773
+        },
+        {
+          "fpr": 0.175,
+          "tpr": 0.3008
+        },
+        {
+          "fpr": 0.1925,
+          "tpr": 0.3438
+        },
+        {
+          "fpr": 0.2075,
+          "tpr": 0.3555
+        },
+        {
+          "fpr": 0.235,
+          "tpr": 0.3828
+        },
+        {
+          "fpr": 0.245,
+          "tpr": 0.4141
+        },
+        {
+          "fpr": 0.275,
+          "tpr": 0.4336
+        },
+        {
+          "fpr": 0.295,
+          "tpr": 0.4453
+        },
+        {
+          "fpr": 0.335,
+          "tpr": 0.4648
+        },
+        {
+          "fpr": 0.365,
+          "tpr": 0.5
+        },
+        {
+          "fpr": 0.3875,
+          "tpr": 0.5312
+        },
+        {
+          "fpr": 0.42,
+          "tpr": 0.5469
+        },
+        {
+          "fpr": 0.445,
+          "tpr": 0.5977
+        },
+        {
+          "fpr": 0.46,
+          "tpr": 0.6328
+        },
+        {
+          "fpr": 0.4875,
+          "tpr": 0.6641
+        },
+        {
+          "fpr": 0.51,
+          "tpr": 0.6914
+        },
+        {
+          "fpr": 0.535,
+          "tpr": 0.7188
+        },
+        {
+          "fpr": 0.5625,
+          "tpr": 0.7422
+        },
+        {
+          "fpr": 0.58,
+          "tpr": 0.7656
+        },
+        {
+          "fpr": 0.6275,
+          "tpr": 0.7773
+        },
+        {
+          "fpr": 0.66,
+          "tpr": 0.7969
+        },
+        {
+          "fpr": 0.6875,
+          "tpr": 0.8203
+        },
+        {
+          "fpr": 0.71,
+          "tpr": 0.8438
+        },
+        {
+          "fpr": 0.735,
+          "tpr": 0.8672
+        },
+        {
+          "fpr": 0.8075,
+          "tpr": 0.8828
+        },
+        {
+          "fpr": 0.8225,
+          "tpr": 0.9023
+        },
+        {
+          "fpr": 0.865,
+          "tpr": 0.9297
+        },
+        {
+          "fpr": 0.9075,
+          "tpr": 0.9453
+        },
+        {
+          "fpr": 0.93,
+          "tpr": 0.9609
+        },
+        {
+          "fpr": 0.9675,
+          "tpr": 0.9766
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    "BaggingClassifier": {
+      "auc": 0.6811,
+      "points": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0075,
+          "tpr": 0.0977
+        },
+        {
+          "fpr": 0.0175,
+          "tpr": 0.1602
+        },
+        {
+          "fpr": 0.035,
+          "tpr": 0.1992
+        },
+        {
+          "fpr": 0.0625,
+          "tpr": 0.2227
+        },
+        {
+          "fpr": 0.0775,
+          "tpr": 0.2461
+        },
+        {
+          "fpr": 0.095,
+          "tpr": 0.2773
+        },
+        {
+          "fpr": 0.115,
+          "tpr": 0.3125
+        },
+        {
+          "fpr": 0.1225,
+          "tpr": 0.3477
+        },
+        {
+          "fpr": 0.1375,
+          "tpr": 0.3672
+        },
+        {
+          "fpr": 0.17,
+          "tpr": 0.3906
+        },
+        {
+          "fpr": 0.1925,
+          "tpr": 0.4062
+        },
+        {
+          "fpr": 0.21,
+          "tpr": 0.4375
+        },
+        {
+          "fpr": 0.2275,
+          "tpr": 0.4688
+        },
+        {
+          "fpr": 0.2425,
+          "tpr": 0.4961
+        },
+        {
+          "fpr": 0.2825,
+          "tpr": 0.5156
+        },
+        {
+          "fpr": 0.2975,
+          "tpr": 0.5312
+        },
+        {
+          "fpr": 0.3175,
+          "tpr": 0.5586
+        },
+        {
+          "fpr": 0.335,
+          "tpr": 0.5781
+        },
+        {
+          "fpr": 0.3825,
+          "tpr": 0.6094
+        },
+        {
+          "fpr": 0.395,
+          "tpr": 0.6406
+        },
+        {
+          "fpr": 0.415,
+          "tpr": 0.6641
+        },
+        {
+          "fpr": 0.445,
+          "tpr": 0.6797
+        },
+        {
+          "fpr": 0.475,
+          "tpr": 0.7031
+        },
+        {
+          "fpr": 0.5025,
+          "tpr": 0.7227
+        },
+        {
+          "fpr": 0.5175,
+          "tpr": 0.7422
+        },
+        {
+          "fpr": 0.5525,
+          "tpr": 0.7578
+        },
+        {
+          "fpr": 0.5725,
+          "tpr": 0.7734
+        },
+        {
+          "fpr": 0.59,
+          "tpr": 0.8008
+        },
+        {
+          "fpr": 0.6075,
+          "tpr": 0.8359
+        },
+        {
+          "fpr": 0.6425,
+          "tpr": 0.8555
+        },
+        {
+          "fpr": 0.66,
+          "tpr": 0.8711
+        },
+        {
+          "fpr": 0.7125,
+          "tpr": 0.8867
+        },
+        {
+          "fpr": 0.725,
+          "tpr": 0.9023
+        },
+        {
+          "fpr": 0.745,
+          "tpr": 0.918
+        },
+        {
+          "fpr": 0.8,
+          "tpr": 0.9336
+        },
+        {
+          "fpr": 0.8275,
+          "tpr": 0.9531
+        },
+        {
+          "fpr": 0.915,
+          "tpr": 0.9688
+        },
+        {
+          "fpr": 0.9775,
+          "tpr": 0.9844
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    "RandomForestClassifier": {
+      "auc": 0.6616,
+      "points": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0075,
+          "tpr": 0.082
+        },
+        {
+          "fpr": 0.0225,
+          "tpr": 0.1406
+        },
+        {
+          "fpr": 0.0325,
+          "tpr": 0.1914
+        },
+        {
+          "fpr": 0.05,
+          "tpr": 0.2305
+        },
+        {
+          "fpr": 0.0625,
+          "tpr": 0.2422
+        },
+        {
+          "fpr": 0.095,
+          "tpr": 0.2695
+        },
+        {
+          "fpr": 0.105,
+          "tpr": 0.3008
+        },
+        {
+          "fpr": 0.13,
+          "tpr": 0.3164
+        },
+        {
+          "fpr": 0.145,
+          "tpr": 0.3281
+        },
+        {
+          "fpr": 0.1675,
+          "tpr": 0.3594
+        },
+        {
+          "fpr": 0.1825,
+          "tpr": 0.3984
+        },
+        {
+          "fpr": 0.1925,
+          "tpr": 0.4141
+        },
+        {
+          "fpr": 0.2225,
+          "tpr": 0.4375
+        },
+        {
+          "fpr": 0.25,
+          "tpr": 0.4648
+        },
+        {
+          "fpr": 0.265,
+          "tpr": 0.5
+        },
+        {
+          "fpr": 0.2875,
+          "tpr": 0.5234
+        },
+        {
+          "fpr": 0.3175,
+          "tpr": 0.5508
+        },
+        {
+          "fpr": 0.3575,
+          "tpr": 0.5664
+        },
+        {
+          "fpr": 0.3775,
+          "tpr": 0.5859
+        },
+        {
+          "fpr": 0.4075,
+          "tpr": 0.6055
+        },
+        {
+          "fpr": 0.455,
+          "tpr": 0.6328
+        },
+        {
+          "fpr": 0.4825,
+          "tpr": 0.6641
+        },
+        {
+          "fpr": 0.4975,
+          "tpr": 0.6797
+        },
+        {
+          "fpr": 0.5375,
+          "tpr": 0.7109
+        },
+        {
+          "fpr": 0.565,
+          "tpr": 0.7266
+        },
+        {
+          "fpr": 0.5875,
+          "tpr": 0.7578
+        },
+        {
+          "fpr": 0.595,
+          "tpr": 0.7812
+        },
+        {
+          "fpr": 0.615,
+          "tpr": 0.7969
+        },
+        {
+          "fpr": 0.64,
+          "tpr": 0.8086
+        },
+        {
+          "fpr": 0.6575,
+          "tpr": 0.832
+        },
+        {
+          "fpr": 0.68,
+          "tpr": 0.8477
+        },
+        {
+          "fpr": 0.7125,
+          "tpr": 0.8672
+        },
+        {
+          "fpr": 0.73,
+          "tpr": 0.8789
+        },
+        {
+          "fpr": 0.755,
+          "tpr": 0.8984
+        },
+        {
+          "fpr": 0.7775,
+          "tpr": 0.9219
+        },
+        {
+          "fpr": 0.8075,
+          "tpr": 0.9453
+        },
+        {
+          "fpr": 0.8625,
+          "tpr": 0.957
+        },
+        {
+          "fpr": 0.9025,
+          "tpr": 0.9727
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    "AdaBoostClassifier": {
+      "auc": 0.5448,
+      "points": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0525,
+          "tpr": 0.1133
+        },
+        {
+          "fpr": 0.07,
+          "tpr": 0.125
+        },
+        {
+          "fpr": 0.825,
+          "tpr": 0.8711
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    },
+    "HistGradientBoostingClassifier": {
+      "auc": 0.6502,
+      "points": [
+        {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        {
+          "fpr": 0.0075,
+          "tpr": 0.0742
+        },
+        {
+          "fpr": 0.0175,
+          "tpr": 0.1211
+        },
+        {
+          "fpr": 0.0275,
+          "tpr": 0.1914
+        },
+        {
+          "fpr": 0.04,
+          "tpr": 0.2266
+        },
+        {
+          "fpr": 0.0575,
+          "tpr": 0.2656
+        },
+        {
+          "fpr": 0.065,
+          "tpr": 0.2969
+        },
+        {
+          "fpr": 0.105,
+          "tpr": 0.3086
+        },
+        {
+          "fpr": 0.12,
+          "tpr": 0.3398
+        },
+        {
+          "fpr": 0.1275,
+          "tpr": 0.3555
+        },
+        {
+          "fpr": 0.1375,
+          "tpr": 0.3828
+        },
+        {
+          "fpr": 0.1675,
+          "tpr": 0.3945
+        },
+        {
+          "fpr": 0.185,
+          "tpr": 0.4219
+        },
+        {
+          "fpr": 0.205,
+          "tpr": 0.4375
+        },
+        {
+          "fpr": 0.23,
+          "tpr": 0.4531
+        },
+        {
+          "fpr": 0.27,
+          "tpr": 0.4844
+        },
+        {
+          "fpr": 0.28,
+          "tpr": 0.5312
+        },
+        {
+          "fpr": 0.3025,
+          "tpr": 0.543
+        },
+        {
+          "fpr": 0.33,
+          "tpr": 0.5703
+        },
+        {
+          "fpr": 0.3575,
+          "tpr": 0.5859
+        },
+        {
+          "fpr": 0.38,
+          "tpr": 0.6016
+        },
+        {
+          "fpr": 0.405,
+          "tpr": 0.6172
+        },
+        {
+          "fpr": 0.4525,
+          "tpr": 0.6367
+        },
+        {
+          "fpr": 0.4825,
+          "tpr": 0.6562
+        },
+        {
+          "fpr": 0.5,
+          "tpr": 0.6719
+        },
+        {
+          "fpr": 0.5375,
+          "tpr": 0.6953
+        },
+        {
+          "fpr": 0.5575,
+          "tpr": 0.7148
+        },
+        {
+          "fpr": 0.5825,
+          "tpr": 0.7305
+        },
+        {
+          "fpr": 0.66,
+          "tpr": 0.7461
+        },
+        {
+          "fpr": 0.6975,
+          "tpr": 0.7695
+        },
+        {
+          "fpr": 0.7225,
+          "tpr": 0.7969
+        },
+        {
+          "fpr": 0.735,
+          "tpr": 0.8164
+        },
+        {
+          "fpr": 0.7575,
+          "tpr": 0.832
+        },
+        {
+          "fpr": 0.7925,
+          "tpr": 0.8594
+        },
+        {
+          "fpr": 0.815,
+          "tpr": 0.8828
+        },
+        {
+          "fpr": 0.83,
+          "tpr": 0.9102
+        },
+        {
+          "fpr": 0.845,
+          "tpr": 0.9258
+        },
+        {
+          "fpr": 0.8725,
+          "tpr": 0.9414
+        },
+        {
+          "fpr": 0.9175,
+          "tpr": 0.9609
+        },
+        {
+          "fpr": 1.0,
+          "tpr": 1.0
+        }
+      ]
+    }
+  },
+  "test_metrics_at_tuned_threshold": {
+    "roc_auc": 0.681103515625,
+    "accuracy": 0.6524390243902439,
+    "f1_macro": 0.6152294710845854,
+    "precision_not_potable_0": 0.6869565217391305,
+    "recall_not_potable_0": 0.79,
+    "f1_not_potable_0": 0.7348837209302326,
+    "precision_potable_1": 0.5714285714285714,
+    "recall_potable_1": 0.4375,
+    "f1_potable_1": 0.49557522123893805,
+    "confusion_matrix": [
+      [
+        316,
+        84
+      ],
+      [
+        144,
+        112
+      ]
+    ]
+  },
+  "anomaly_detection": {
+    "algorithm": "IsolationForest",
+    "contamination": 0.05,
+    "train_anomalies_flagged": 131,
+    "test_anomalies_flagged": 28,
+    "test_anomaly_rate": 0.042682926829268296,
+    "agreement_breakdown_on_test": {
+      "potable_and_normal": 183,
+      "potable_and_anomaly_disagreement": 13,
+      "not_potable_and_normal_disagreement": 445,
+      "not_potable_and_anomaly": 15
+    },
+    "disagreement_examples": {
+      "potable_but_anomalous_sample_ids": [
+        285,
+        351,
+        363,
+        405,
+        408
+      ],
+      "not_potable_but_statistically_normal_sample_ids": [
+        8,
+        13,
+        14,
+        20,
+        21
+      ]
+    },
+    "flagged_anomalies_table": [
+      {
+        "sample_id": 810,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5487,
+        "anomaly_score": -0.0531,
+        "is_anomaly": true,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -3.83
+      },
+      {
+        "sample_id": 3014,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3331,
+        "anomaly_score": -0.0517,
+        "is_anomaly": true,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -4.45
+      },
+      {
+        "sample_id": 3142,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4806,
+        "anomaly_score": -0.0501,
+        "is_anomaly": true,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 3.05
+      },
+      {
+        "sample_id": 2082,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.59,
+        "anomaly_score": -0.0402,
+        "is_anomaly": true,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -2.76
+      },
+      {
+        "sample_id": 2230,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5936,
+        "anomaly_score": -0.0401,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.45
+      },
+      {
+        "sample_id": 351,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.9086,
+        "anomaly_score": -0.0353,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 3.76
+      },
+      {
+        "sample_id": 1343,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.128,
+        "anomaly_score": -0.0353,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 3.0
+      },
+      {
+        "sample_id": 3162,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7678,
+        "anomaly_score": -0.0343,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 3.64
+      },
+      {
+        "sample_id": 363,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7481,
+        "anomaly_score": -0.0333,
+        "is_anomaly": true,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.21
+      },
+      {
+        "sample_id": 2343,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4551,
+        "anomaly_score": -0.0327,
+        "is_anomaly": true,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.93
+      },
+      {
+        "sample_id": 1068,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3573,
+        "anomaly_score": -0.0242,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 3.82
+      },
+      {
+        "sample_id": 408,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7889,
+        "anomaly_score": -0.0194,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.9
+      },
+      {
+        "sample_id": 844,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4789,
+        "anomaly_score": -0.0193,
+        "is_anomaly": true,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.99
+      },
+      {
+        "sample_id": 2300,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.6235,
+        "anomaly_score": -0.0175,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.89
+      },
+      {
+        "sample_id": 2645,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4444,
+        "anomaly_score": -0.017,
+        "is_anomaly": true,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.55
+      },
+      {
+        "sample_id": 1858,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3156,
+        "anomaly_score": -0.0165,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.76
+      },
+      {
+        "sample_id": 2336,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5842,
+        "anomaly_score": -0.0138,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 3.45
+      },
+      {
+        "sample_id": 285,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7015,
+        "anomaly_score": -0.0124,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -4.12
+      },
+      {
+        "sample_id": 1798,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.46,
+        "anomaly_score": -0.0124,
+        "is_anomaly": true,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -2.88
+      },
+      {
+        "sample_id": 1766,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2042,
+        "anomaly_score": -0.0111,
+        "is_anomaly": true,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 2.68
+      },
+      {
+        "sample_id": 2655,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5056,
+        "anomaly_score": -0.0082,
+        "is_anomaly": true,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -2.3
+      },
+      {
+        "sample_id": 1077,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7019,
+        "anomaly_score": -0.008,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 3.03
+      },
+      {
+        "sample_id": 405,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5554,
+        "anomaly_score": -0.0064,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.86
+      },
+      {
+        "sample_id": 2928,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2086,
+        "anomaly_score": -0.0039,
+        "is_anomaly": true,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -3.84
+      },
+      {
+        "sample_id": 2468,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3946,
+        "anomaly_score": -0.0036,
+        "is_anomaly": true,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -2.64
+      },
+      {
+        "sample_id": 2891,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.0903,
+        "anomaly_score": -0.0026,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.64
+      },
+      {
+        "sample_id": 1802,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4,
+        "anomaly_score": -0.0018,
+        "is_anomaly": true,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.95
+      },
+      {
+        "sample_id": 2473,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2494,
+        "anomaly_score": -0.0002,
+        "is_anomaly": true,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -2.6
+      }
+    ],
+    "test_scatter_sample": [
+      {
+        "sample_id": 1,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.516,
+        "anomaly_score": 0.0146,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -2.12
+      },
+      {
+        "sample_id": 13,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4534,
+        "anomaly_score": 0.0868,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.55
+      },
+      {
+        "sample_id": 20,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3861,
+        "anomaly_score": 0.0661,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 2.01
+      },
+      {
+        "sample_id": 26,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4164,
+        "anomaly_score": 0.0143,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -2.29
+      },
+      {
+        "sample_id": 37,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.7463,
+        "anomaly_score": 0.05,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 3.3
+      },
+      {
+        "sample_id": 53,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2922,
+        "anomaly_score": 0.0654,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.29
+      },
+      {
+        "sample_id": 87,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2857,
+        "anomaly_score": 0.1059,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.78
+      },
+      {
+        "sample_id": 95,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2756,
+        "anomaly_score": 0.0648,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.78
+      },
+      {
+        "sample_id": 103,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5789,
+        "anomaly_score": 0.0071,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.28
+      },
+      {
+        "sample_id": 121,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4055,
+        "anomaly_score": 0.087,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.52
+      },
+      {
+        "sample_id": 130,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5197,
+        "anomaly_score": 0.0236,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -2.24
+      },
+      {
+        "sample_id": 143,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4881,
+        "anomaly_score": 0.1249,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.23
+      },
+      {
+        "sample_id": 150,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5435,
+        "anomaly_score": 0.0542,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.1
+      },
+      {
+        "sample_id": 152,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.4916,
+        "anomaly_score": 0.0465,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -2.14
+      },
+      {
+        "sample_id": 161,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2084,
+        "anomaly_score": 0.0774,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.39
+      },
+      {
+        "sample_id": 186,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5635,
+        "anomaly_score": 0.0701,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.66
+      },
+      {
+        "sample_id": 189,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.6184,
+        "anomaly_score": 0.0359,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.58
+      },
+      {
+        "sample_id": 200,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.54,
+        "anomaly_score": 0.0439,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.86
+      },
+      {
+        "sample_id": 202,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3557,
+        "anomaly_score": 0.0997,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.29
+      },
+      {
+        "sample_id": 206,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4712,
+        "anomaly_score": 0.0573,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -1.82
+      },
+      {
+        "sample_id": 216,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.408,
+        "anomaly_score": 0.0286,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.19
+      },
+      {
+        "sample_id": 225,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5711,
+        "anomaly_score": 0.0218,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 2.36
+      },
+      {
+        "sample_id": 230,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4366,
+        "anomaly_score": 0.0777,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.81
+      },
+      {
+        "sample_id": 246,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2895,
+        "anomaly_score": 0.0203,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.86
+      },
+      {
+        "sample_id": 259,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3438,
+        "anomaly_score": 0.1237,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.09
+      },
+      {
+        "sample_id": 268,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.453,
+        "anomaly_score": 0.0654,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.68
+      },
+      {
+        "sample_id": 285,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7015,
+        "anomaly_score": -0.0124,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -4.12
+      },
+      {
+        "sample_id": 299,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.6235,
+        "anomaly_score": 0.0573,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 2.11
+      },
+      {
+        "sample_id": 307,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.2906,
+        "anomaly_score": 0.0986,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.84
+      },
+      {
+        "sample_id": 322,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.9135,
+        "anomaly_score": 0.018,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 2.48
+      },
+      {
+        "sample_id": 335,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4567,
+        "anomaly_score": 0.0251,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -3.14
+      },
+      {
+        "sample_id": 351,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.9086,
+        "anomaly_score": -0.0353,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 3.76
+      },
+      {
+        "sample_id": 363,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7481,
+        "anomaly_score": -0.0333,
+        "is_anomaly": true,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.21
+      },
+      {
+        "sample_id": 375,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3749,
+        "anomaly_score": 0.062,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.18
+      },
+      {
+        "sample_id": 382,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4084,
+        "anomaly_score": 0.0215,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 3.23
+      },
+      {
+        "sample_id": 392,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3394,
+        "anomaly_score": 0.0761,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -2.24
+      },
+      {
+        "sample_id": 398,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.4991,
+        "anomaly_score": 0.0562,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 2.61
+      },
+      {
+        "sample_id": 401,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.2302,
+        "anomaly_score": 0.0563,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 2.14
+      },
+      {
+        "sample_id": 408,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7889,
+        "anomaly_score": -0.0194,
+        "is_anomaly": true,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.9
+      },
+      {
+        "sample_id": 412,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4148,
+        "anomaly_score": 0.0578,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.79
+      },
+      {
+        "sample_id": 422,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2787,
+        "anomaly_score": 0.1062,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.6
+      },
+      {
+        "sample_id": 436,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4084,
+        "anomaly_score": 0.0742,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.06
+      },
+      {
+        "sample_id": 443,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4273,
+        "anomaly_score": 0.1115,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.66
+      },
+      {
+        "sample_id": 453,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2978,
+        "anomaly_score": 0.1146,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.5
+      },
+      {
+        "sample_id": 475,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4865,
+        "anomaly_score": 0.0407,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 2.6
+      },
+      {
+        "sample_id": 490,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4063,
+        "anomaly_score": 0.1211,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.45
+      },
+      {
+        "sample_id": 503,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3501,
+        "anomaly_score": 0.075,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.63
+      },
+      {
+        "sample_id": 538,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3368,
+        "anomaly_score": 0.095,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.46
+      },
+      {
+        "sample_id": 544,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3474,
+        "anomaly_score": 0.0322,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.22
+      },
+      {
+        "sample_id": 547,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4196,
+        "anomaly_score": 0.079,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.96
+      },
+      {
+        "sample_id": 552,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3799,
+        "anomaly_score": 0.105,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.05
+      },
+      {
+        "sample_id": 560,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.4958,
+        "anomaly_score": 0.0758,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.61
+      },
+      {
+        "sample_id": 562,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3391,
+        "anomaly_score": 0.0904,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.4
+      },
+      {
+        "sample_id": 566,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4708,
+        "anomaly_score": 0.1115,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.55
+      },
+      {
+        "sample_id": 597,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3372,
+        "anomaly_score": 0.1104,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 1.05
+      },
+      {
+        "sample_id": 612,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2625,
+        "anomaly_score": 0.0987,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.39
+      },
+      {
+        "sample_id": 619,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.363,
+        "anomaly_score": 0.125,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.46
+      },
+      {
+        "sample_id": 626,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2733,
+        "anomaly_score": 0.0727,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.07
+      },
+      {
+        "sample_id": 632,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.4959,
+        "anomaly_score": 0.0941,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.47
+      },
+      {
+        "sample_id": 644,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.382,
+        "anomaly_score": 0.0938,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.44
+      },
+      {
+        "sample_id": 652,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2013,
+        "anomaly_score": 0.0798,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.34
+      },
+      {
+        "sample_id": 697,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4359,
+        "anomaly_score": 0.1285,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.23
+      },
+      {
+        "sample_id": 716,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.2084,
+        "anomaly_score": 0.125,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -1.29
+      },
+      {
+        "sample_id": 760,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.6297,
+        "anomaly_score": 0.0713,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.69
+      },
+      {
+        "sample_id": 769,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5043,
+        "anomaly_score": 0.0422,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 1.96
+      },
+      {
+        "sample_id": 781,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5197,
+        "anomaly_score": 0.0374,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 2.7
+      },
+      {
+        "sample_id": 787,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4408,
+        "anomaly_score": 0.1,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 2.06
+      },
+      {
+        "sample_id": 797,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5481,
+        "anomaly_score": 0.0907,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.77
+      },
+      {
+        "sample_id": 801,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4038,
+        "anomaly_score": 0.0719,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": -1.4
+      },
+      {
+        "sample_id": 803,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4802,
+        "anomaly_score": 0.1042,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -1.27
+      },
+      {
+        "sample_id": 807,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7614,
+        "anomaly_score": 0.0587,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.75
+      },
+      {
+        "sample_id": 811,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4031,
+        "anomaly_score": 0.0768,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.82
+      },
+      {
+        "sample_id": 822,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2177,
+        "anomaly_score": 0.1069,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -1.57
+      },
+      {
+        "sample_id": 829,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4247,
+        "anomaly_score": 0.1089,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.35
+      },
+      {
+        "sample_id": 840,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2668,
+        "anomaly_score": 0.0544,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.59
+      },
+      {
+        "sample_id": 860,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3232,
+        "anomaly_score": 0.1072,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.17
+      },
+      {
+        "sample_id": 876,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3712,
+        "anomaly_score": 0.0763,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -2.82
+      },
+      {
+        "sample_id": 883,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3046,
+        "anomaly_score": 0.127,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.18
+      },
+      {
+        "sample_id": 885,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3534,
+        "anomaly_score": 0.0784,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.49
+      },
+      {
+        "sample_id": 906,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4108,
+        "anomaly_score": 0.057,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.82
+      },
+      {
+        "sample_id": 920,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2746,
+        "anomaly_score": 0.1051,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.64
+      },
+      {
+        "sample_id": 932,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5782,
+        "anomaly_score": 0.0869,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.96
+      },
+      {
+        "sample_id": 947,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3836,
+        "anomaly_score": 0.1196,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -1.22
+      },
+      {
+        "sample_id": 959,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.317,
+        "anomaly_score": 0.1106,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.17
+      },
+      {
+        "sample_id": 961,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.6417,
+        "anomaly_score": 0.1263,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 1.0
+      },
+      {
+        "sample_id": 965,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4267,
+        "anomaly_score": 0.096,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.38
+      },
+      {
+        "sample_id": 967,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3153,
+        "anomaly_score": 0.1075,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.47
+      },
+      {
+        "sample_id": 979,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4475,
+        "anomaly_score": 0.0998,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.21
+      },
+      {
+        "sample_id": 1001,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4573,
+        "anomaly_score": 0.0973,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 1.79
+      },
+      {
+        "sample_id": 1006,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.424,
+        "anomaly_score": 0.0665,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 2.11
+      },
+      {
+        "sample_id": 1018,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3061,
+        "anomaly_score": 0.122,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.36
+      },
+      {
+        "sample_id": 1022,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5017,
+        "anomaly_score": 0.0632,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.37
+      },
+      {
+        "sample_id": 1039,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.199,
+        "anomaly_score": 0.0087,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.14
+      },
+      {
+        "sample_id": 1049,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4441,
+        "anomaly_score": 0.1156,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.49
+      },
+      {
+        "sample_id": 1067,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5826,
+        "anomaly_score": 0.0739,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.68
+      },
+      {
+        "sample_id": 1069,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3614,
+        "anomaly_score": 0.0856,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.52
+      },
+      {
+        "sample_id": 1077,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7019,
+        "anomaly_score": -0.008,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 3.03
+      },
+      {
+        "sample_id": 1085,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5268,
+        "anomaly_score": 0.1123,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.28
+      },
+      {
+        "sample_id": 1092,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4871,
+        "anomaly_score": 0.0668,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.7
+      },
+      {
+        "sample_id": 1099,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.9796,
+        "anomaly_score": 0.0151,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.46
+      },
+      {
+        "sample_id": 1110,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4241,
+        "anomaly_score": 0.0912,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -1.48
+      },
+      {
+        "sample_id": 1122,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.6713,
+        "anomaly_score": 0.0529,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.44
+      },
+      {
+        "sample_id": 1127,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4892,
+        "anomaly_score": 0.0883,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.69
+      },
+      {
+        "sample_id": 1133,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3825,
+        "anomaly_score": 0.0992,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.17
+      },
+      {
+        "sample_id": 1148,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4772,
+        "anomaly_score": 0.1099,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 1.35
+      },
+      {
+        "sample_id": 1168,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.6317,
+        "anomaly_score": 0.1009,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.26
+      },
+      {
+        "sample_id": 1176,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4809,
+        "anomaly_score": 0.0555,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -2.16
+      },
+      {
+        "sample_id": 1190,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3808,
+        "anomaly_score": 0.1096,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.03
+      },
+      {
+        "sample_id": 1203,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.445,
+        "anomaly_score": 0.1038,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.71
+      },
+      {
+        "sample_id": 1208,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.4902,
+        "anomaly_score": 0.0543,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.38
+      },
+      {
+        "sample_id": 1219,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5094,
+        "anomaly_score": 0.0926,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.45
+      },
+      {
+        "sample_id": 1243,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3626,
+        "anomaly_score": 0.0268,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -2.27
+      },
+      {
+        "sample_id": 1249,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2996,
+        "anomaly_score": 0.0735,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": -1.31
+      },
+      {
+        "sample_id": 1256,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5711,
+        "anomaly_score": 0.0806,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.41
+      },
+      {
+        "sample_id": 1271,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3027,
+        "anomaly_score": 0.0518,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.51
+      },
+      {
+        "sample_id": 1275,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4534,
+        "anomaly_score": 0.1236,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -0.85
+      },
+      {
+        "sample_id": 1280,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4193,
+        "anomaly_score": 0.1154,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.52
+      },
+      {
+        "sample_id": 1285,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4506,
+        "anomaly_score": 0.0694,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.92
+      },
+      {
+        "sample_id": 1301,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.1848,
+        "anomaly_score": 0.0597,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -2.3
+      },
+      {
+        "sample_id": 1315,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.447,
+        "anomaly_score": 0.0936,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.84
+      },
+      {
+        "sample_id": 1334,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2659,
+        "anomaly_score": 0.1274,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -0.95
+      },
+      {
+        "sample_id": 1340,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.427,
+        "anomaly_score": 0.082,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 1.44
+      },
+      {
+        "sample_id": 1350,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.282,
+        "anomaly_score": 0.0867,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.14
+      },
+      {
+        "sample_id": 1357,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.471,
+        "anomaly_score": 0.0996,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.53
+      },
+      {
+        "sample_id": 1360,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4272,
+        "anomaly_score": 0.0653,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -3.07
+      },
+      {
+        "sample_id": 1371,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3298,
+        "anomaly_score": 0.1088,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.53
+      },
+      {
+        "sample_id": 1377,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4378,
+        "anomaly_score": 0.0409,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.86
+      },
+      {
+        "sample_id": 1408,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2561,
+        "anomaly_score": 0.0815,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.34
+      },
+      {
+        "sample_id": 1431,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4187,
+        "anomaly_score": 0.0946,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.74
+      },
+      {
+        "sample_id": 1435,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5063,
+        "anomaly_score": 0.1084,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": -1.22
+      },
+      {
+        "sample_id": 1437,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5813,
+        "anomaly_score": 0.0879,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.7
+      },
+      {
+        "sample_id": 1452,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2578,
+        "anomaly_score": 0.1129,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 1.05
+      },
+      {
+        "sample_id": 1461,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4675,
+        "anomaly_score": 0.1155,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.56
+      },
+      {
+        "sample_id": 1482,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5278,
+        "anomaly_score": 0.1019,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.65
+      },
+      {
+        "sample_id": 1488,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.505,
+        "anomaly_score": 0.1059,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.26
+      },
+      {
+        "sample_id": 1493,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4663,
+        "anomaly_score": 0.0761,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -2.07
+      },
+      {
+        "sample_id": 1497,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3058,
+        "anomaly_score": 0.0484,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -2.12
+      },
+      {
+        "sample_id": 1510,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.4922,
+        "anomaly_score": 0.0816,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -1.74
+      },
+      {
+        "sample_id": 1516,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.6265,
+        "anomaly_score": 0.0621,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.71
+      },
+      {
+        "sample_id": 1530,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3866,
+        "anomaly_score": 0.1182,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.85
+      },
+      {
+        "sample_id": 1558,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5692,
+        "anomaly_score": 0.0612,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.06
+      },
+      {
+        "sample_id": 1574,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5254,
+        "anomaly_score": 0.0697,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.71
+      },
+      {
+        "sample_id": 1580,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3231,
+        "anomaly_score": 0.146,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -0.6
+      },
+      {
+        "sample_id": 1584,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4589,
+        "anomaly_score": 0.096,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.38
+      },
+      {
+        "sample_id": 1588,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.482,
+        "anomaly_score": 0.1155,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.04
+      },
+      {
+        "sample_id": 1591,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5609,
+        "anomaly_score": 0.1107,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.3
+      },
+      {
+        "sample_id": 1613,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7591,
+        "anomaly_score": 0.0607,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -1.75
+      },
+      {
+        "sample_id": 1619,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.8649,
+        "anomaly_score": 0.0763,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -1.91
+      },
+      {
+        "sample_id": 1628,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5711,
+        "anomaly_score": 0.0934,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.59
+      },
+      {
+        "sample_id": 1630,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.579,
+        "anomaly_score": 0.0582,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -3.0
+      },
+      {
+        "sample_id": 1652,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5413,
+        "anomaly_score": 0.1122,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.21
+      },
+      {
+        "sample_id": 1656,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.1995,
+        "anomaly_score": 0.007,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -2.39
+      },
+      {
+        "sample_id": 1660,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2275,
+        "anomaly_score": 0.0291,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.24
+      },
+      {
+        "sample_id": 1665,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4553,
+        "anomaly_score": 0.0691,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.01
+      },
+      {
+        "sample_id": 1678,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4785,
+        "anomaly_score": 0.1227,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.21
+      },
+      {
+        "sample_id": 1685,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3568,
+        "anomaly_score": 0.0294,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.8
+      },
+      {
+        "sample_id": 1696,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3459,
+        "anomaly_score": 0.0896,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.91
+      },
+      {
+        "sample_id": 1700,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4063,
+        "anomaly_score": 0.1298,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 0.86
+      },
+      {
+        "sample_id": 1711,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5099,
+        "anomaly_score": 0.0784,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.89
+      },
+      {
+        "sample_id": 1722,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4226,
+        "anomaly_score": 0.1231,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.02
+      },
+      {
+        "sample_id": 1735,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4634,
+        "anomaly_score": 0.1068,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.48
+      },
+      {
+        "sample_id": 1749,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.504,
+        "anomaly_score": 0.0936,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.41
+      },
+      {
+        "sample_id": 1763,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5146,
+        "anomaly_score": 0.0226,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -2.49
+      },
+      {
+        "sample_id": 1769,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4774,
+        "anomaly_score": 0.027,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.99
+      },
+      {
+        "sample_id": 1775,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.33,
+        "anomaly_score": 0.0955,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": -1.25
+      },
+      {
+        "sample_id": 1783,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.765,
+        "anomaly_score": 0.076,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.72
+      },
+      {
+        "sample_id": 1792,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4494,
+        "anomaly_score": 0.0459,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 4.26
+      },
+      {
+        "sample_id": 1794,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5799,
+        "anomaly_score": 0.0737,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.5
+      },
+      {
+        "sample_id": 1802,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4,
+        "anomaly_score": -0.0018,
+        "is_anomaly": true,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.95
+      },
+      {
+        "sample_id": 1820,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4357,
+        "anomaly_score": 0.1261,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -0.86
+      },
+      {
+        "sample_id": 1824,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4109,
+        "anomaly_score": 0.0577,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.88
+      },
+      {
+        "sample_id": 1834,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5701,
+        "anomaly_score": 0.0891,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.43
+      },
+      {
+        "sample_id": 1855,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4165,
+        "anomaly_score": 0.1404,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -0.83
+      },
+      {
+        "sample_id": 1864,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3499,
+        "anomaly_score": 0.0171,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.62
+      },
+      {
+        "sample_id": 1881,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4258,
+        "anomaly_score": 0.0672,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.34
+      },
+      {
+        "sample_id": 1893,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.4942,
+        "anomaly_score": 0.0217,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.56
+      },
+      {
+        "sample_id": 1899,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4632,
+        "anomaly_score": 0.1018,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.5
+      },
+      {
+        "sample_id": 1911,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4771,
+        "anomaly_score": 0.1253,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.23
+      },
+      {
+        "sample_id": 1914,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4332,
+        "anomaly_score": 0.1169,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.69
+      },
+      {
+        "sample_id": 1919,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4206,
+        "anomaly_score": 0.0759,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.39
+      },
+      {
+        "sample_id": 1931,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4411,
+        "anomaly_score": 0.1286,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.12
+      },
+      {
+        "sample_id": 1937,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.31,
+        "anomaly_score": 0.0897,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.53
+      },
+      {
+        "sample_id": 1942,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4125,
+        "anomaly_score": 0.0785,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.82
+      },
+      {
+        "sample_id": 1953,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3405,
+        "anomaly_score": 0.0425,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.19
+      },
+      {
+        "sample_id": 1960,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.37,
+        "anomaly_score": 0.108,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -1.24
+      },
+      {
+        "sample_id": 1969,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7218,
+        "anomaly_score": 0.1236,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.15
+      },
+      {
+        "sample_id": 1975,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.8377,
+        "anomaly_score": 0.1072,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.12
+      },
+      {
+        "sample_id": 1985,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.418,
+        "anomaly_score": 0.095,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.86
+      },
+      {
+        "sample_id": 1995,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4677,
+        "anomaly_score": 0.1117,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.1
+      },
+      {
+        "sample_id": 2019,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4682,
+        "anomaly_score": 0.0401,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.03
+      },
+      {
+        "sample_id": 2030,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4348,
+        "anomaly_score": 0.1274,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 0.79
+      },
+      {
+        "sample_id": 2036,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5695,
+        "anomaly_score": 0.047,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 2.7
+      },
+      {
+        "sample_id": 2042,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3529,
+        "anomaly_score": 0.079,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -1.78
+      },
+      {
+        "sample_id": 2050,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4889,
+        "anomaly_score": 0.1171,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.54
+      },
+      {
+        "sample_id": 2056,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4792,
+        "anomaly_score": 0.104,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.2
+      },
+      {
+        "sample_id": 2064,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3933,
+        "anomaly_score": 0.0769,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.63
+      },
+      {
+        "sample_id": 2067,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5511,
+        "anomaly_score": 0.1036,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.99
+      },
+      {
+        "sample_id": 2082,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.59,
+        "anomaly_score": -0.0402,
+        "is_anomaly": true,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -2.76
+      },
+      {
+        "sample_id": 2094,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.4922,
+        "anomaly_score": 0.1089,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.26
+      },
+      {
+        "sample_id": 2100,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3217,
+        "anomaly_score": 0.0285,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 2.23
+      },
+      {
+        "sample_id": 2121,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5233,
+        "anomaly_score": 0.034,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -3.11
+      },
+      {
+        "sample_id": 2132,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3082,
+        "anomaly_score": 0.0803,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.49
+      },
+      {
+        "sample_id": 2149,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2374,
+        "anomaly_score": 0.0729,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.81
+      },
+      {
+        "sample_id": 2163,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2822,
+        "anomaly_score": 0.0572,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.83
+      },
+      {
+        "sample_id": 2169,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3952,
+        "anomaly_score": 0.0883,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.91
+      },
+      {
+        "sample_id": 2172,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5389,
+        "anomaly_score": 0.0919,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.51
+      },
+      {
+        "sample_id": 2188,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5929,
+        "anomaly_score": 0.0769,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.9
+      },
+      {
+        "sample_id": 2196,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.317,
+        "anomaly_score": 0.0971,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.53
+      },
+      {
+        "sample_id": 2198,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4064,
+        "anomaly_score": 0.036,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.59
+      },
+      {
+        "sample_id": 2208,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3023,
+        "anomaly_score": 0.096,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.21
+      },
+      {
+        "sample_id": 2210,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5084,
+        "anomaly_score": 0.0449,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.08
+      },
+      {
+        "sample_id": 2213,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5277,
+        "anomaly_score": 0.094,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.61
+      },
+      {
+        "sample_id": 2226,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4496,
+        "anomaly_score": 0.069,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.94
+      },
+      {
+        "sample_id": 2234,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5145,
+        "anomaly_score": 0.0609,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.13
+      },
+      {
+        "sample_id": 2238,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4667,
+        "anomaly_score": 0.1273,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.31
+      },
+      {
+        "sample_id": 2243,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4278,
+        "anomaly_score": 0.077,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.65
+      },
+      {
+        "sample_id": 2251,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4358,
+        "anomaly_score": 0.0433,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -2.22
+      },
+      {
+        "sample_id": 2262,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4229,
+        "anomaly_score": 0.1246,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.16
+      },
+      {
+        "sample_id": 2279,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4847,
+        "anomaly_score": 0.1243,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 1.09
+      },
+      {
+        "sample_id": 2284,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.278,
+        "anomaly_score": 0.0973,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.39
+      },
+      {
+        "sample_id": 2295,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5376,
+        "anomaly_score": 0.0745,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.94
+      },
+      {
+        "sample_id": 2299,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.429,
+        "anomaly_score": 0.0514,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.89
+      },
+      {
+        "sample_id": 2304,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5491,
+        "anomaly_score": 0.1209,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -1.07
+      },
+      {
+        "sample_id": 2315,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3715,
+        "anomaly_score": 0.0851,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -2.8
+      },
+      {
+        "sample_id": 2327,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4378,
+        "anomaly_score": 0.0576,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -2.31
+      },
+      {
+        "sample_id": 2341,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.8182,
+        "anomaly_score": 0.0604,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 1.84
+      },
+      {
+        "sample_id": 2350,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5503,
+        "anomaly_score": 0.016,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -3.58
+      },
+      {
+        "sample_id": 2358,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5424,
+        "anomaly_score": 0.1186,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -1.7
+      },
+      {
+        "sample_id": 2366,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.594,
+        "anomaly_score": 0.0875,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.78
+      },
+      {
+        "sample_id": 2386,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4108,
+        "anomaly_score": 0.0744,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -2.16
+      },
+      {
+        "sample_id": 2391,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5709,
+        "anomaly_score": 0.0524,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 2.36
+      },
+      {
+        "sample_id": 2414,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5465,
+        "anomaly_score": 0.0116,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -2.75
+      },
+      {
+        "sample_id": 2418,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.561,
+        "anomaly_score": 0.0789,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.44
+      },
+      {
+        "sample_id": 2441,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4629,
+        "anomaly_score": 0.0777,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.46
+      },
+      {
+        "sample_id": 2451,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.462,
+        "anomaly_score": 0.1316,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.08
+      },
+      {
+        "sample_id": 2456,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4025,
+        "anomaly_score": 0.0488,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 2.11
+      },
+      {
+        "sample_id": 2460,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5011,
+        "anomaly_score": 0.0631,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.6
+      },
+      {
+        "sample_id": 2473,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2494,
+        "anomaly_score": -0.0002,
+        "is_anomaly": true,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -2.6
+      },
+      {
+        "sample_id": 2480,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4475,
+        "anomaly_score": 0.0344,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 2.21
+      },
+      {
+        "sample_id": 2487,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2093,
+        "anomaly_score": 0.0705,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 1.7
+      },
+      {
+        "sample_id": 2489,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4211,
+        "anomaly_score": 0.0669,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.5
+      },
+      {
+        "sample_id": 2494,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3891,
+        "anomaly_score": 0.1111,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": -1.36
+      },
+      {
+        "sample_id": 2537,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3157,
+        "anomaly_score": 0.043,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.43
+      },
+      {
+        "sample_id": 2544,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4891,
+        "anomaly_score": 0.095,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": -1.65
+      },
+      {
+        "sample_id": 2549,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4032,
+        "anomaly_score": 0.1289,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -1.09
+      },
+      {
+        "sample_id": 2555,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.308,
+        "anomaly_score": 0.0253,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.23
+      },
+      {
+        "sample_id": 2558,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4092,
+        "anomaly_score": 0.088,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.73
+      },
+      {
+        "sample_id": 2584,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.6366,
+        "anomaly_score": 0.0917,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.21
+      },
+      {
+        "sample_id": 2593,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4665,
+        "anomaly_score": 0.0809,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.5
+      },
+      {
+        "sample_id": 2596,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.463,
+        "anomaly_score": 0.0966,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 1.78
+      },
+      {
+        "sample_id": 2603,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3899,
+        "anomaly_score": 0.1361,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 0.92
+      },
+      {
+        "sample_id": 2613,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5312,
+        "anomaly_score": 0.039,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 2.57
+      },
+      {
+        "sample_id": 2623,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3745,
+        "anomaly_score": 0.0575,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.93
+      },
+      {
+        "sample_id": 2639,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.4912,
+        "anomaly_score": 0.0292,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.29
+      },
+      {
+        "sample_id": 2647,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3849,
+        "anomaly_score": 0.0162,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 2.26
+      },
+      {
+        "sample_id": 2655,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5056,
+        "anomaly_score": -0.0082,
+        "is_anomaly": true,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -2.3
+      },
+      {
+        "sample_id": 2660,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4338,
+        "anomaly_score": 0.0191,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.0
+      },
+      {
+        "sample_id": 2665,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4679,
+        "anomaly_score": 0.1151,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.34
+      },
+      {
+        "sample_id": 2670,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2284,
+        "anomaly_score": 0.0195,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 2.4
+      },
+      {
+        "sample_id": 2675,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2825,
+        "anomaly_score": 0.0856,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.59
+      },
+      {
+        "sample_id": 2683,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4672,
+        "anomaly_score": 0.1113,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.33
+      },
+      {
+        "sample_id": 2685,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4807,
+        "anomaly_score": 0.049,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 2.22
+      },
+      {
+        "sample_id": 2706,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4714,
+        "anomaly_score": 0.0667,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -2.13
+      },
+      {
+        "sample_id": 2710,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5229,
+        "anomaly_score": 0.0961,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 1.3
+      },
+      {
+        "sample_id": 2716,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.6788,
+        "anomaly_score": 0.1031,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.89
+      },
+      {
+        "sample_id": 2719,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.8269,
+        "anomaly_score": 0.0048,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -2.48
+      },
+      {
+        "sample_id": 2722,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4261,
+        "anomaly_score": 0.0181,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 2.08
+      },
+      {
+        "sample_id": 2732,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4593,
+        "anomaly_score": 0.1015,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 1.13
+      },
+      {
+        "sample_id": 2736,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.1456,
+        "anomaly_score": 0.0717,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -1.7
+      },
+      {
+        "sample_id": 2747,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.6264,
+        "anomaly_score": 0.0698,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 2.03
+      },
+      {
+        "sample_id": 2753,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.2731,
+        "anomaly_score": 0.0996,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.76
+      },
+      {
+        "sample_id": 2756,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.2459,
+        "anomaly_score": 0.0822,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.39
+      },
+      {
+        "sample_id": 2758,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4253,
+        "anomaly_score": 0.0631,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.93
+      },
+      {
+        "sample_id": 2763,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3913,
+        "anomaly_score": 0.1264,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": 1.18
+      },
+      {
+        "sample_id": 2775,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3644,
+        "anomaly_score": 0.0081,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.51
+      },
+      {
+        "sample_id": 2782,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4372,
+        "anomaly_score": 0.126,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.25
+      },
+      {
+        "sample_id": 2792,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3988,
+        "anomaly_score": 0.1211,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.46
+      },
+      {
+        "sample_id": 2802,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5182,
+        "anomaly_score": 0.058,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.48
+      },
+      {
+        "sample_id": 2807,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.479,
+        "anomaly_score": 0.0984,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.39
+      },
+      {
+        "sample_id": 2821,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4178,
+        "anomaly_score": 0.0013,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 2.24
+      },
+      {
+        "sample_id": 2831,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3699,
+        "anomaly_score": 0.0448,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.03
+      },
+      {
+        "sample_id": 2841,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.646,
+        "anomaly_score": 0.1012,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.33
+      },
+      {
+        "sample_id": 2848,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5396,
+        "anomaly_score": 0.0551,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.78
+      },
+      {
+        "sample_id": 2869,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3939,
+        "anomaly_score": 0.0506,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -2.26
+      },
+      {
+        "sample_id": 2875,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3576,
+        "anomaly_score": 0.115,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.73
+      },
+      {
+        "sample_id": 2881,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2133,
+        "anomaly_score": 0.1149,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.13
+      },
+      {
+        "sample_id": 2887,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3988,
+        "anomaly_score": 0.0955,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": -1.26
+      },
+      {
+        "sample_id": 2891,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.0903,
+        "anomaly_score": -0.0026,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.64
+      },
+      {
+        "sample_id": 2896,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4245,
+        "anomaly_score": 0.1322,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.27
+      },
+      {
+        "sample_id": 2912,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.379,
+        "anomaly_score": 0.0194,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.37
+      },
+      {
+        "sample_id": 2915,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3722,
+        "anomaly_score": 0.0601,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 2.08
+      },
+      {
+        "sample_id": 2925,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.26,
+        "anomaly_score": 0.0279,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 2.81
+      },
+      {
+        "sample_id": 2939,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5124,
+        "anomaly_score": 0.1233,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.05
+      },
+      {
+        "sample_id": 2952,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4412,
+        "anomaly_score": 0.106,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": 1.55
+      },
+      {
+        "sample_id": 2955,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3866,
+        "anomaly_score": 0.1308,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 1.11
+      },
+      {
+        "sample_id": 2958,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3555,
+        "anomaly_score": 0.0708,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.73
+      },
+      {
+        "sample_id": 2961,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4188,
+        "anomaly_score": 0.0674,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 1.82
+      },
+      {
+        "sample_id": 2965,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4406,
+        "anomaly_score": 0.0768,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.58
+      },
+      {
+        "sample_id": 2980,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4327,
+        "anomaly_score": 0.1053,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.48
+      },
+      {
+        "sample_id": 2987,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3444,
+        "anomaly_score": 0.0521,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -2.11
+      },
+      {
+        "sample_id": 2997,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2038,
+        "anomaly_score": 0.0579,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 2.04
+      },
+      {
+        "sample_id": 3002,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5133,
+        "anomaly_score": 0.0938,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.53
+      },
+      {
+        "sample_id": 3008,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.5624,
+        "anomaly_score": 0.0884,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 1.46
+      },
+      {
+        "sample_id": 3012,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.34,
+        "anomaly_score": 0.0542,
+        "is_anomaly": false,
+        "top_deviation_feature": "Sulfate",
+        "top_deviation_z": 2.23
+      },
+      {
+        "sample_id": 3017,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3476,
+        "anomaly_score": 0.0238,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": 2.77
+      },
+      {
+        "sample_id": 3032,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.6437,
+        "anomaly_score": 0.0581,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -1.91
+      },
+      {
+        "sample_id": 3045,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3313,
+        "anomaly_score": 0.135,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -0.92
+      },
+      {
+        "sample_id": 3064,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4269,
+        "anomaly_score": 0.0997,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": -1.51
+      },
+      {
+        "sample_id": 3068,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.3245,
+        "anomaly_score": 0.1113,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": 0.93
+      },
+      {
+        "sample_id": 3070,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.4165,
+        "anomaly_score": 0.0654,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.38
+      },
+      {
+        "sample_id": 3087,
+        "true_class": 0,
+        "predicted_class": 0,
+        "potable_prob": 0.2985,
+        "anomaly_score": 0.0818,
+        "is_anomaly": false,
+        "top_deviation_feature": "ph",
+        "top_deviation_z": -1.92
+      },
+      {
+        "sample_id": 3113,
+        "true_class": 0,
+        "predicted_class": 1,
+        "potable_prob": 0.494,
+        "anomaly_score": 0.114,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.64
+      },
+      {
+        "sample_id": 3123,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.381,
+        "anomaly_score": 0.0842,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -1.67
+      },
+      {
+        "sample_id": 3134,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5766,
+        "anomaly_score": 0.1043,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.08
+      },
+      {
+        "sample_id": 3142,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4806,
+        "anomaly_score": -0.0501,
+        "is_anomaly": true,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": 3.05
+      },
+      {
+        "sample_id": 3162,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7678,
+        "anomaly_score": -0.0343,
+        "is_anomaly": true,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 3.64
+      },
+      {
+        "sample_id": 3168,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5319,
+        "anomaly_score": 0.1027,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 1.37
+      },
+      {
+        "sample_id": 3179,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7986,
+        "anomaly_score": 0.0249,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -3.11
+      },
+      {
+        "sample_id": 3196,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5806,
+        "anomaly_score": 0.0699,
+        "is_anomaly": false,
+        "top_deviation_feature": "Trihalomethanes",
+        "top_deviation_z": 2.25
+      },
+      {
+        "sample_id": 3199,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3667,
+        "anomaly_score": 0.1257,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": -0.98
+      },
+      {
+        "sample_id": 3205,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4883,
+        "anomaly_score": 0.0526,
+        "is_anomaly": false,
+        "top_deviation_feature": "Conductivity",
+        "top_deviation_z": -2.14
+      },
+      {
+        "sample_id": 3207,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.7465,
+        "anomaly_score": 0.0085,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -2.1
+      },
+      {
+        "sample_id": 3220,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.3462,
+        "anomaly_score": 0.0891,
+        "is_anomaly": false,
+        "top_deviation_feature": "Organic_carbon",
+        "top_deviation_z": 1.9
+      },
+      {
+        "sample_id": 3225,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.679,
+        "anomaly_score": 0.0748,
+        "is_anomaly": false,
+        "top_deviation_feature": "Hardness",
+        "top_deviation_z": -1.96
+      },
+      {
+        "sample_id": 3232,
+        "true_class": 1,
+        "predicted_class": 0,
+        "potable_prob": 0.4408,
+        "anomaly_score": 0.1133,
+        "is_anomaly": false,
+        "top_deviation_feature": "Turbidity",
+        "top_deviation_z": -1.62
+      },
+      {
+        "sample_id": 3242,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.678,
+        "anomaly_score": 0.0789,
+        "is_anomaly": false,
+        "top_deviation_feature": "Chloramines",
+        "top_deviation_z": -1.44
+      },
+      {
+        "sample_id": 3250,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5771,
+        "anomaly_score": 0.0553,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": 2.3
+      },
+      {
+        "sample_id": 3255,
+        "true_class": 1,
+        "predicted_class": 1,
+        "potable_prob": 0.5437,
+        "anomaly_score": 0.0408,
+        "is_anomaly": false,
+        "top_deviation_feature": "Solids",
+        "top_deviation_z": -1.92
+      }
+    ],
+    "why_they_disagree": "Supervised Potability classification learns complex decision boundaries separating Potability=0 and Potability=1 inside dense feature regions, whereas unsupervised IsolationForest ignores class labels and measures geometric isolation in feature space. Therefore: (1) a sample can be classified as Not Potable (0) yet appear statistically common (Inlier) because many non-potable records lie near the bulk center of the distribution; and (2) a sample with extreme parameter combinations can be predicted Potable (1) yet be flagged as an Anomaly because it sits in a sparse tail region where extrapolating labels is risky."
+  },
+  "artifact_paths": {
+    "classifier": "C:\\Users\\hemch\\Desktop\\jalrakshak\\artifacts\\member2_classifier.joblib",
+    "anomaly_detector": "C:\\Users\\hemch\\Desktop\\jalrakshak\\artifacts\\member2_anomaly.joblib"
+  }
+}

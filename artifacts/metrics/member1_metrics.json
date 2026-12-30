@@ -1,0 +1,1330 @@
+{
+  "member": "Member 1 - Water-Parameter Prediction",
+  "target_feature": "ph",
+  "simple_linear_feature": "Solids",
+  "input_features": [
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "train_non_null_rows": 2233,
+  "test_non_null_rows": 552,
+  "excluded_columns": [
+    "Potability (target leakage guard)",
+    "sample_id"
+  ],
+  "selected_model": "RandomForestRegressor",
+  "selection_criterion": "Lowest 5-fold CV RMSE among ML regressors",
+  "comparison": [
+    {
+      "model": "DummyMedian",
+      "cv_mae": 1.2386690578308077,
+      "cv_mse": 2.5401191515212895,
+      "cv_rmse": 1.592618495016984,
+      "cv_r2": -0.0043817991358926275,
+      "test_mae": 1.2385208077444712,
+      "test_mse": 2.570945206644126,
+      "test_rmse": 1.6034167289398367,
+      "test_r2": -0.00012111827751182247
+    },
+    {
+      "model": "SimpleLinearRegression",
+      "cv_mae": 1.2372716524446221,
+      "cv_mse": 2.5192362335860863,
+      "cv_rmse": 1.5863058927622018,
+      "cv_r2": 0.0031854105389868435,
+      "test_mae": 1.2395857857241075,
+      "test_mse": 2.552384337079428,
+      "test_rmse": 1.5976183327313904,
+      "test_r2": 0.007099229156294129
+    },
+    {
+      "model": "LinearRegression",
+      "cv_mae": 1.2334106674888485,
+      "cv_mse": 2.520847662967408,
+      "cv_rmse": 1.5867616276448315,
+      "cv_r2": 0.002672878026337555,
+      "test_mae": 1.233307128866557,
+      "test_mse": 2.5348889442878613,
+      "test_rmse": 1.5921334568081476,
+      "test_r2": 0.013905096414058682
+    },
+    {
+      "model": "DecisionTreeRegressor",
+      "cv_mae": 1.2604975860293393,
+      "cv_mse": 2.6798515122182613,
+      "cv_rmse": 1.6357043593887508,
+      "cv_r2": -0.05992018294838797,
+      "test_mae": 1.2807525493173928,
+      "test_mse": 2.7871296828762127,
+      "test_rmse": 1.669469880793365,
+      "test_r2": -0.0842188499462837
+    },
+    {
+      "model": "Ridge",
+      "cv_mae": 1.2332494922760202,
+      "cv_mse": 2.5200729194852096,
+      "cv_rmse": 1.5865139873443037,
+      "cv_r2": 0.0029920091878367526,
+      "test_mae": 1.2332797194261573,
+      "test_mse": 2.534757920375679,
+      "test_rmse": 1.5920923089996004,
+      "test_r2": 0.013956065910115667
+    },
+    {
+      "model": "RandomForestRegressor",
+      "cv_mae": 1.220598577324276,
+      "cv_mse": 2.499456312134444,
+      "cv_rmse": 1.5795784167379543,
+      "cv_r2": 0.01226697278220199,
+      "test_mae": 1.2283818499360708,
+      "test_mse": 2.5687584379870017,
+      "test_rmse": 1.6027346748563849,
+      "test_r2": 0.0007295546614233261
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "cv_mae": 1.2293632325153423,
+      "cv_mse": 2.5018758035544857,
+      "cv_rmse": 1.5808291213771128,
+      "cv_r2": 0.010062642880054585,
+      "test_mae": 1.2269774451426878,
+      "test_mse": 2.562362280145634,
+      "test_rmse": 1.6007380423247377,
+      "test_r2": 0.003217718359527999
+    }
+  ],
+  "linearity_and_correlation_train": [
+    {
+      "feature": "Solids",
+      "pearson_r": -0.08991531071516992,
+      "spearman_rho": -0.08285187972132484
+    },
+    {
+      "feature": "Hardness",
+      "pearson_r": 0.0643237440085366,
+      "spearman_rho": 0.11140677550136782
+    },
+    {
+      "feature": "Organic_carbon",
+      "pearson_r": 0.05744496234010922,
+      "spearman_rho": 0.05470167747187971
+    },
+    {
+      "feature": "Turbidity",
+      "pearson_r": -0.042867332048437325,
+      "spearman_rho": -0.0553796747426295
+    },
+    {
+      "feature": "Sulfate",
+      "pearson_r": 0.0337498950101849,
+      "spearman_rho": 0.03344461434690522
+    },
+    {
+      "feature": "Chloramines",
+      "pearson_r": -0.03219215583413681,
+      "spearman_rho": -0.03683161624966057
+    },
+    {
+      "feature": "Conductivity",
+      "pearson_r": 0.027343992451345875,
+      "spearman_rho": 0.01989791959971698
+    },
+    {
+      "feature": "Trihalomethanes",
+      "pearson_r": 0.0005405166932464376,
+      "spearman_rho": -0.0007122801872679478
+    }
+  ],
+  "residual_validation_test": {
+    "residual_mean": -0.03494476784131353,
+    "residual_std": 1.6023536754373293,
+    "residual_skewness": -0.18678769201229653,
+    "inductive_bias_note": "LinearRegression / Ridge assume a global hyperplane linear inductive bias; RandomForest and HistGradientBoosting use axis-aligned recursive partitioning, capturing weak non-linear interactions where global linearity fails."
+  },
+  "residual_histogram": [
+    {
+      "bin": "-6.73..-5.60",
+      "mid": -6.17,
+      "count": 2
+    },
+    {
+      "bin": "-5.60..-4.47",
+      "mid": -5.03,
+      "count": 3
+    },
+    {
+      "bin": "-4.47..-3.34",
+      "mid": -3.9,
+      "count": 10
+    },
+    {
+      "bin": "-3.34..-2.20",
+      "mid": -2.77,
+      "count": 24
+    },
+    {
+      "bin": "-2.20..-1.07",
+      "mid": -1.64,
+      "count": 93
+    },
+    {
+      "bin": "-1.07..0.06",
+      "mid": -0.5,
+      "count": 159
+    },
+    {
+      "bin": "0.06..1.19",
+      "mid": 0.63,
+      "count": 147
+    },
+    {
+      "bin": "1.19..2.33",
+      "mid": 1.76,
+      "count": 78
+    },
+    {
+      "bin": "2.33..3.46",
+      "mid": 2.89,
+      "count": 30
+    },
+    {
+      "bin": "3.46..4.59",
+      "mid": 4.03,
+      "count": 4
+    },
+    {
+      "bin": "4.59..5.72",
+      "mid": 5.16,
+      "count": 1
+    },
+    {
+      "bin": "5.72..6.86",
+      "mid": 6.29,
+      "count": 1
+    }
+  ],
+  "test_scatter_points": [
+    {
+      "sample_id": 1,
+      "actual": 3.716,
+      "predicted": 7.131,
+      "residual": -3.415
+    },
+    {
+      "sample_id": 26,
+      "actual": 3.445,
+      "predicted": 6.915,
+      "residual": -3.47
+    },
+    {
+      "sample_id": 64,
+      "actual": 8.086,
+      "predicted": 6.956,
+      "residual": 1.13
+    },
+    {
+      "sample_id": 98,
+      "actual": 7.206,
+      "predicted": 6.87,
+      "residual": 0.336
+    },
+    {
+      "sample_id": 134,
+      "actual": 6.078,
+      "predicted": 7.082,
+      "residual": -1.004
+    },
+    {
+      "sample_id": 151,
+      "actual": 5.771,
+      "predicted": 6.457,
+      "residual": -0.686
+    },
+    {
+      "sample_id": 186,
+      "actual": 6.34,
+      "predicted": 6.615,
+      "residual": -0.275
+    },
+    {
+      "sample_id": 197,
+      "actual": 5.591,
+      "predicted": 6.803,
+      "residual": -1.213
+    },
+    {
+      "sample_id": 205,
+      "actual": 9.298,
+      "predicted": 6.946,
+      "residual": 2.352
+    },
+    {
+      "sample_id": 216,
+      "actual": 7.086,
+      "predicted": 8.271,
+      "residual": -1.185
+    },
+    {
+      "sample_id": 230,
+      "actual": 6.42,
+      "predicted": 7.525,
+      "residual": -1.106
+    },
+    {
+      "sample_id": 251,
+      "actual": 9.025,
+      "predicted": 6.593,
+      "residual": 2.431
+    },
+    {
+      "sample_id": 268,
+      "actual": 6.87,
+      "predicted": 6.959,
+      "residual": -0.089
+    },
+    {
+      "sample_id": 292,
+      "actual": 8.291,
+      "predicted": 7.195,
+      "residual": 1.096
+    },
+    {
+      "sample_id": 316,
+      "actual": 7.822,
+      "predicted": 6.613,
+      "residual": 1.209
+    },
+    {
+      "sample_id": 339,
+      "actual": 7.544,
+      "predicted": 6.619,
+      "residual": 0.924
+    },
+    {
+      "sample_id": 363,
+      "actual": 4.812,
+      "predicted": 8.109,
+      "residual": -3.296
+    },
+    {
+      "sample_id": 378,
+      "actual": 6.105,
+      "predicted": 6.397,
+      "residual": -0.292
+    },
+    {
+      "sample_id": 392,
+      "actual": 6.664,
+      "predicted": 7.703,
+      "residual": -1.039
+    },
+    {
+      "sample_id": 401,
+      "actual": 8.596,
+      "predicted": 6.962,
+      "residual": 1.635
+    },
+    {
+      "sample_id": 412,
+      "actual": 6.945,
+      "predicted": 7.216,
+      "residual": -0.27
+    },
+    {
+      "sample_id": 429,
+      "actual": 6.962,
+      "predicted": 7.464,
+      "residual": -0.502
+    },
+    {
+      "sample_id": 443,
+      "actual": 7.859,
+      "predicted": 7.179,
+      "residual": 0.68
+    },
+    {
+      "sample_id": 455,
+      "actual": 7.267,
+      "predicted": 6.636,
+      "residual": 0.631
+    },
+    {
+      "sample_id": 490,
+      "actual": 6.625,
+      "predicted": 7.153,
+      "residual": -0.529
+    },
+    {
+      "sample_id": 505,
+      "actual": 9.919,
+      "predicted": 7.323,
+      "residual": 2.597
+    },
+    {
+      "sample_id": 547,
+      "actual": 7.511,
+      "predicted": 6.887,
+      "residual": 0.624
+    },
+    {
+      "sample_id": 560,
+      "actual": 7.092,
+      "predicted": 7.287,
+      "residual": -0.195
+    },
+    {
+      "sample_id": 563,
+      "actual": 6.344,
+      "predicted": 6.685,
+      "residual": -0.34
+    },
+    {
+      "sample_id": 597,
+      "actual": 6.243,
+      "predicted": 6.776,
+      "residual": -0.533
+    },
+    {
+      "sample_id": 619,
+      "actual": 8.523,
+      "predicted": 7.236,
+      "residual": 1.287
+    },
+    {
+      "sample_id": 634,
+      "actual": 8.34,
+      "predicted": 7.346,
+      "residual": 0.994
+    },
+    {
+      "sample_id": 652,
+      "actual": 9.043,
+      "predicted": 7.449,
+      "residual": 1.593
+    },
+    {
+      "sample_id": 741,
+      "actual": 4.638,
+      "predicted": 6.65,
+      "residual": -2.011
+    },
+    {
+      "sample_id": 769,
+      "actual": 5.729,
+      "predicted": 6.872,
+      "residual": -1.143
+    },
+    {
+      "sample_id": 790,
+      "actual": 4.91,
+      "predicted": 6.705,
+      "residual": -1.795
+    },
+    {
+      "sample_id": 801,
+      "actual": 8.901,
+      "predicted": 7.567,
+      "residual": 1.334
+    },
+    {
+      "sample_id": 804,
+      "actual": 4.666,
+      "predicted": 6.748,
+      "residual": -2.082
+    },
+    {
+      "sample_id": 812,
+      "actual": 9.486,
+      "predicted": 7.507,
+      "residual": 1.979
+    },
+    {
+      "sample_id": 829,
+      "actual": 5.528,
+      "predicted": 7.136,
+      "residual": -1.608
+    },
+    {
+      "sample_id": 844,
+      "actual": 9.086,
+      "predicted": 7.451,
+      "residual": 1.635
+    },
+    {
+      "sample_id": 876,
+      "actual": 8.021,
+      "predicted": 6.84,
+      "residual": 1.181
+    },
+    {
+      "sample_id": 884,
+      "actual": 5.403,
+      "predicted": 6.822,
+      "residual": -1.419
+    },
+    {
+      "sample_id": 912,
+      "actual": 8.274,
+      "predicted": 7.511,
+      "residual": 0.763
+    },
+    {
+      "sample_id": 947,
+      "actual": 6.784,
+      "predicted": 7.3,
+      "residual": -0.516
+    },
+    {
+      "sample_id": 960,
+      "actual": 5.276,
+      "predicted": 6.99,
+      "residual": -1.713
+    },
+    {
+      "sample_id": 965,
+      "actual": 7.986,
+      "predicted": 7.226,
+      "residual": 0.76
+    },
+    {
+      "sample_id": 968,
+      "actual": 7.856,
+      "predicted": 7.96,
+      "residual": -0.103
+    },
+    {
+      "sample_id": 1003,
+      "actual": 4.582,
+      "predicted": 6.752,
+      "residual": -2.17
+    },
+    {
+      "sample_id": 1019,
+      "actual": 5.744,
+      "predicted": 6.784,
+      "residual": -1.04
+    },
+    {
+      "sample_id": 1045,
+      "actual": 6.369,
+      "predicted": 6.86,
+      "residual": -0.491
+    },
+    {
+      "sample_id": 1067,
+      "actual": 6.994,
+      "predicted": 7.269,
+      "residual": -0.275
+    },
+    {
+      "sample_id": 1077,
+      "actual": 8.037,
+      "predicted": 7.25,
+      "residual": 0.788
+    },
+    {
+      "sample_id": 1099,
+      "actual": 7.27,
+      "predicted": 6.987,
+      "residual": 0.283
+    },
+    {
+      "sample_id": 1113,
+      "actual": 8.775,
+      "predicted": 6.618,
+      "residual": 2.158
+    },
+    {
+      "sample_id": 1127,
+      "actual": 9.778,
+      "predicted": 6.723,
+      "residual": 3.055
+    },
+    {
+      "sample_id": 1146,
+      "actual": 7.623,
+      "predicted": 6.719,
+      "residual": 0.904
+    },
+    {
+      "sample_id": 1168,
+      "actual": 5.474,
+      "predicted": 7.469,
+      "residual": -1.995
+    },
+    {
+      "sample_id": 1177,
+      "actual": 5.484,
+      "predicted": 7.009,
+      "residual": -1.525
+    },
+    {
+      "sample_id": 1203,
+      "actual": 8.719,
+      "predicted": 6.865,
+      "residual": 1.854
+    },
+    {
+      "sample_id": 1209,
+      "actual": 7.829,
+      "predicted": 6.435,
+      "residual": 1.394
+    },
+    {
+      "sample_id": 1243,
+      "actual": 4.483,
+      "predicted": 7.194,
+      "residual": -2.71
+    },
+    {
+      "sample_id": 1256,
+      "actual": 7.483,
+      "predicted": 6.826,
+      "residual": 0.657
+    },
+    {
+      "sample_id": 1280,
+      "actual": 6.585,
+      "predicted": 7.022,
+      "residual": -0.437
+    },
+    {
+      "sample_id": 1295,
+      "actual": 8.016,
+      "predicted": 7.191,
+      "residual": 0.825
+    },
+    {
+      "sample_id": 1315,
+      "actual": 6.63,
+      "predicted": 7.066,
+      "residual": -0.436
+    },
+    {
+      "sample_id": 1336,
+      "actual": 8.07,
+      "predicted": 7.101,
+      "residual": 0.97
+    },
+    {
+      "sample_id": 1350,
+      "actual": 8.828,
+      "predicted": 6.955,
+      "residual": 1.873
+    },
+    {
+      "sample_id": 1358,
+      "actual": 6.164,
+      "predicted": 7.15,
+      "residual": -0.986
+    },
+    {
+      "sample_id": 1371,
+      "actual": 8.935,
+      "predicted": 7.094,
+      "residual": 1.841
+    },
+    {
+      "sample_id": 1408,
+      "actual": 9.229,
+      "predicted": 7.17,
+      "residual": 2.059
+    },
+    {
+      "sample_id": 1434,
+      "actual": 7.323,
+      "predicted": 7.18,
+      "residual": 0.142
+    },
+    {
+      "sample_id": 1452,
+      "actual": 8.174,
+      "predicted": 6.697,
+      "residual": 1.477
+    },
+    {
+      "sample_id": 1475,
+      "actual": 5.514,
+      "predicted": 7.137,
+      "residual": -1.623
+    },
+    {
+      "sample_id": 1488,
+      "actual": 7.256,
+      "predicted": 6.924,
+      "residual": 0.331
+    },
+    {
+      "sample_id": 1497,
+      "actual": 8.693,
+      "predicted": 7.357,
+      "residual": 1.336
+    },
+    {
+      "sample_id": 1512,
+      "actual": 6.977,
+      "predicted": 7.342,
+      "residual": -0.364
+    },
+    {
+      "sample_id": 1558,
+      "actual": 8.473,
+      "predicted": 7.171,
+      "residual": 1.302
+    },
+    {
+      "sample_id": 1580,
+      "actual": 6.129,
+      "predicted": 6.979,
+      "residual": -0.85
+    },
+    {
+      "sample_id": 1587,
+      "actual": 6.54,
+      "predicted": 7.221,
+      "residual": -0.682
+    },
+    {
+      "sample_id": 1591,
+      "actual": 7.918,
+      "predicted": 6.712,
+      "residual": 1.207
+    },
+    {
+      "sample_id": 1619,
+      "actual": 6.962,
+      "predicted": 7.379,
+      "residual": -0.417
+    },
+    {
+      "sample_id": 1629,
+      "actual": 6.342,
+      "predicted": 6.484,
+      "residual": -0.142
+    },
+    {
+      "sample_id": 1652,
+      "actual": 6.382,
+      "predicted": 7.438,
+      "residual": -1.056
+    },
+    {
+      "sample_id": 1657,
+      "actual": 5.467,
+      "predicted": 7.075,
+      "residual": -1.608
+    },
+    {
+      "sample_id": 1665,
+      "actual": 7.473,
+      "predicted": 7.269,
+      "residual": 0.204
+    },
+    {
+      "sample_id": 1684,
+      "actual": 5.365,
+      "predicted": 6.946,
+      "residual": -1.581
+    },
+    {
+      "sample_id": 1696,
+      "actual": 7.29,
+      "predicted": 7.129,
+      "residual": 0.161
+    },
+    {
+      "sample_id": 1704,
+      "actual": 7.752,
+      "predicted": 7.071,
+      "residual": 0.682
+    },
+    {
+      "sample_id": 1722,
+      "actual": 7.567,
+      "predicted": 7.225,
+      "residual": 0.341
+    },
+    {
+      "sample_id": 1744,
+      "actual": 6.583,
+      "predicted": 7.44,
+      "residual": -0.858
+    },
+    {
+      "sample_id": 1769,
+      "actual": 9.663,
+      "predicted": 6.794,
+      "residual": 2.869
+    },
+    {
+      "sample_id": 1776,
+      "actual": 9.011,
+      "predicted": 6.712,
+      "residual": 2.3
+    },
+    {
+      "sample_id": 1794,
+      "actual": 9.475,
+      "predicted": 6.69,
+      "residual": 2.785
+    },
+    {
+      "sample_id": 1823,
+      "actual": 7.831,
+      "predicted": 6.821,
+      "residual": 1.011
+    },
+    {
+      "sample_id": 1834,
+      "actual": 6.855,
+      "predicted": 6.646,
+      "residual": 0.209
+    },
+    {
+      "sample_id": 1881,
+      "actual": 6.832,
+      "predicted": 6.788,
+      "residual": 0.045
+    },
+    {
+      "sample_id": 1897,
+      "actual": 6.31,
+      "predicted": 7.121,
+      "residual": -0.811
+    },
+    {
+      "sample_id": 1911,
+      "actual": 6.851,
+      "predicted": 7.001,
+      "residual": -0.15
+    },
+    {
+      "sample_id": 1918,
+      "actual": 5.809,
+      "predicted": 7.328,
+      "residual": -1.519
+    },
+    {
+      "sample_id": 1931,
+      "actual": 7.042,
+      "predicted": 6.712,
+      "residual": 0.33
+    },
+    {
+      "sample_id": 1942,
+      "actual": 6.504,
+      "predicted": 6.73,
+      "residual": -0.226
+    },
+    {
+      "sample_id": 1957,
+      "actual": 6.084,
+      "predicted": 6.554,
+      "residual": -0.47
+    },
+    {
+      "sample_id": 1969,
+      "actual": 7.367,
+      "predicted": 7.571,
+      "residual": -0.204
+    },
+    {
+      "sample_id": 1985,
+      "actual": 6.267,
+      "predicted": 6.544,
+      "residual": -0.277
+    },
+    {
+      "sample_id": 2019,
+      "actual": 5.985,
+      "predicted": 6.799,
+      "residual": -0.814
+    },
+    {
+      "sample_id": 2032,
+      "actual": 6.542,
+      "predicted": 6.782,
+      "residual": -0.24
+    },
+    {
+      "sample_id": 2042,
+      "actual": 7.669,
+      "predicted": 7.442,
+      "residual": 0.227
+    },
+    {
+      "sample_id": 2056,
+      "actual": 8.998,
+      "predicted": 6.733,
+      "residual": 2.266
+    },
+    {
+      "sample_id": 2066,
+      "actual": 6.741,
+      "predicted": 7.163,
+      "residual": -0.421
+    },
+    {
+      "sample_id": 2082,
+      "actual": 10.284,
+      "predicted": 7.17,
+      "residual": 3.114
+    },
+    {
+      "sample_id": 2097,
+      "actual": 10.165,
+      "predicted": 6.876,
+      "residual": 3.289
+    },
+    {
+      "sample_id": 2121,
+      "actual": 6.947,
+      "predicted": 6.978,
+      "residual": -0.031
+    },
+    {
+      "sample_id": 2149,
+      "actual": 9.969,
+      "predicted": 7.098,
+      "residual": 2.872
+    },
+    {
+      "sample_id": 2169,
+      "actual": 8.18,
+      "predicted": 7.375,
+      "residual": 0.805
+    },
+    {
+      "sample_id": 2182,
+      "actual": 5.916,
+      "predicted": 7.353,
+      "residual": -1.437
+    },
+    {
+      "sample_id": 2196,
+      "actual": 8.617,
+      "predicted": 7.315,
+      "residual": 1.301
+    },
+    {
+      "sample_id": 2208,
+      "actual": 8.384,
+      "predicted": 6.79,
+      "residual": 1.594
+    },
+    {
+      "sample_id": 2211,
+      "actual": 4.808,
+      "predicted": 7.036,
+      "residual": -2.228
+    },
+    {
+      "sample_id": 2226,
+      "actual": 7.886,
+      "predicted": 7.468,
+      "residual": 0.418
+    },
+    {
+      "sample_id": 2237,
+      "actual": 7.941,
+      "predicted": 7.054,
+      "residual": 0.887
+    },
+    {
+      "sample_id": 2245,
+      "actual": 5.166,
+      "predicted": 6.241,
+      "residual": -1.075
+    },
+    {
+      "sample_id": 2278,
+      "actual": 6.382,
+      "predicted": 7.504,
+      "residual": -1.122
+    },
+    {
+      "sample_id": 2284,
+      "actual": 6.021,
+      "predicted": 6.888,
+      "residual": -0.867
+    },
+    {
+      "sample_id": 2300,
+      "actual": 2.974,
+      "predicted": 6.822,
+      "residual": -3.848
+    },
+    {
+      "sample_id": 2321,
+      "actual": 6.164,
+      "predicted": 6.55,
+      "residual": -0.385
+    },
+    {
+      "sample_id": 2341,
+      "actual": 5.468,
+      "predicted": 6.871,
+      "residual": -1.403
+    },
+    {
+      "sample_id": 2356,
+      "actual": 5.499,
+      "predicted": 6.929,
+      "residual": -1.43
+    },
+    {
+      "sample_id": 2366,
+      "actual": 8.647,
+      "predicted": 7.016,
+      "residual": 1.63
+    },
+    {
+      "sample_id": 2408,
+      "actual": 5.73,
+      "predicted": 6.898,
+      "residual": -1.168
+    },
+    {
+      "sample_id": 2441,
+      "actual": 6.305,
+      "predicted": 7.363,
+      "residual": -1.058
+    },
+    {
+      "sample_id": 2456,
+      "actual": 4.921,
+      "predicted": 7.086,
+      "residual": -2.165
+    },
+    {
+      "sample_id": 2468,
+      "actual": 5.67,
+      "predicted": 7.431,
+      "residual": -1.762
+    },
+    {
+      "sample_id": 2480,
+      "actual": 9.012,
+      "predicted": 7.362,
+      "residual": 1.65
+    },
+    {
+      "sample_id": 2488,
+      "actual": 6.863,
+      "predicted": 7.017,
+      "residual": -0.154
+    },
+    {
+      "sample_id": 2530,
+      "actual": 6.173,
+      "predicted": 7.012,
+      "residual": -0.839
+    },
+    {
+      "sample_id": 2544,
+      "actual": 7.054,
+      "predicted": 7.341,
+      "residual": -0.286
+    },
+    {
+      "sample_id": 2555,
+      "actual": 5.682,
+      "predicted": 6.637,
+      "residual": -0.955
+    },
+    {
+      "sample_id": 2563,
+      "actual": 7.506,
+      "predicted": 7.026,
+      "residual": 0.48
+    },
+    {
+      "sample_id": 2594,
+      "actual": 8.85,
+      "predicted": 7.048,
+      "residual": 1.801
+    },
+    {
+      "sample_id": 2613,
+      "actual": 7.558,
+      "predicted": 7.387,
+      "residual": 0.171
+    },
+    {
+      "sample_id": 2638,
+      "actual": 8.019,
+      "predicted": 7.109,
+      "residual": 0.91
+    },
+    {
+      "sample_id": 2647,
+      "actual": 8.811,
+      "predicted": 7.301,
+      "residual": 1.51
+    },
+    {
+      "sample_id": 2658,
+      "actual": 6.836,
+      "predicted": 7.227,
+      "residual": -0.391
+    },
+    {
+      "sample_id": 2665,
+      "actual": 7.114,
+      "predicted": 7.006,
+      "residual": 0.108
+    },
+    {
+      "sample_id": 2674,
+      "actual": 6.491,
+      "predicted": 6.582,
+      "residual": -0.091
+    },
+    {
+      "sample_id": 2683,
+      "actual": 7.445,
+      "predicted": 7.327,
+      "residual": 0.119
+    },
+    {
+      "sample_id": 2706,
+      "actual": 7.873,
+      "predicted": 6.675,
+      "residual": 1.198
+    },
+    {
+      "sample_id": 2712,
+      "actual": 6.418,
+      "predicted": 7.141,
+      "residual": -0.723
+    },
+    {
+      "sample_id": 2720,
+      "actual": 5.946,
+      "predicted": 6.637,
+      "residual": -0.691
+    },
+    {
+      "sample_id": 2735,
+      "actual": 7.444,
+      "predicted": 7.291,
+      "residual": 0.153
+    },
+    {
+      "sample_id": 2747,
+      "actual": 6.608,
+      "predicted": 7.328,
+      "residual": -0.72
+    },
+    {
+      "sample_id": 2754,
+      "actual": 6.339,
+      "predicted": 6.766,
+      "residual": -0.427
+    },
+    {
+      "sample_id": 2762,
+      "actual": 6.1,
+      "predicted": 7.265,
+      "residual": -1.165
+    },
+    {
+      "sample_id": 2775,
+      "actual": 4.865,
+      "predicted": 7.681,
+      "residual": -2.816
+    },
+    {
+      "sample_id": 2784,
+      "actual": 6.759,
+      "predicted": 7.117,
+      "residual": -0.358
+    },
+    {
+      "sample_id": 2806,
+      "actual": 7.337,
+      "predicted": 6.728,
+      "residual": 0.61
+    },
+    {
+      "sample_id": 2831,
+      "actual": 5.089,
+      "predicted": 6.783,
+      "residual": -1.694
+    },
+    {
+      "sample_id": 2848,
+      "actual": 6.428,
+      "predicted": 7.433,
+      "residual": -1.006
+    },
+    {
+      "sample_id": 2875,
+      "actual": 6.277,
+      "predicted": 6.865,
+      "residual": -0.588
+    },
+    {
+      "sample_id": 2885,
+      "actual": 6.511,
+      "predicted": 6.893,
+      "residual": -0.382
+    },
+    {
+      "sample_id": 2891,
+      "actual": 3.762,
+      "predicted": 6.646,
+      "residual": -2.884
+    },
+    {
+      "sample_id": 2912,
+      "actual": 5.159,
+      "predicted": 6.948,
+      "residual": -1.789
+    },
+    {
+      "sample_id": 2925,
+      "actual": 11.563,
+      "predicted": 7.146,
+      "residual": 4.417
+    },
+    {
+      "sample_id": 2940,
+      "actual": 3.961,
+      "predicted": 6.721,
+      "residual": -2.76
+    },
+    {
+      "sample_id": 2960,
+      "actual": 5.571,
+      "predicted": 6.712,
+      "residual": -1.141
+    },
+    {
+      "sample_id": 2968,
+      "actual": 4.663,
+      "predicted": 6.806,
+      "residual": -2.142
+    },
+    {
+      "sample_id": 2987,
+      "actual": 3.73,
+      "predicted": 7.086,
+      "residual": -3.356
+    },
+    {
+      "sample_id": 2999,
+      "actual": 4.619,
+      "predicted": 7.226,
+      "residual": -2.607
+    },
+    {
+      "sample_id": 3008,
+      "actual": 9.406,
+      "predicted": 6.681,
+      "residual": 2.725
+    },
+    {
+      "sample_id": 3014,
+      "actual": 0.0,
+      "predicted": 6.733,
+      "residual": -6.733
+    },
+    {
+      "sample_id": 3042,
+      "actual": 4.933,
+      "predicted": 6.676,
+      "residual": -1.743
+    },
+    {
+      "sample_id": 3068,
+      "actual": 5.621,
+      "predicted": 7.386,
+      "residual": -1.765
+    },
+    {
+      "sample_id": 3087,
+      "actual": 4.032,
+      "predicted": 7.471,
+      "residual": -3.439
+    },
+    {
+      "sample_id": 3120,
+      "actual": 7.264,
+      "predicted": 7.005,
+      "residual": 0.258
+    },
+    {
+      "sample_id": 3142,
+      "actual": 10.504,
+      "predicted": 7.171,
+      "residual": 3.333
+    },
+    {
+      "sample_id": 3166,
+      "actual": 7.488,
+      "predicted": 6.454,
+      "residual": 1.034
+    },
+    {
+      "sample_id": 3179,
+      "actual": 9.613,
+      "predicted": 8.94,
+      "residual": 0.673
+    },
+    {
+      "sample_id": 3198,
+      "actual": 7.503,
+      "predicted": 7.166,
+      "residual": 0.337
+    },
+    {
+      "sample_id": 3206,
+      "actual": 4.731,
+      "predicted": 7.529,
+      "residual": -2.798
+    },
+    {
+      "sample_id": 3220,
+      "actual": 6.171,
+      "predicted": 7.115,
+      "residual": -0.945
+    },
+    {
+      "sample_id": 3227,
+      "actual": 7.68,
+      "predicted": 7.242,
+      "residual": 0.438
+    },
+    {
+      "sample_id": 3242,
+      "actual": 5.911,
+      "predicted": 7.328,
+      "residual": -1.418
+    },
+    {
+      "sample_id": 3252,
+      "actual": 4.869,
+      "predicted": 7.748,
+      "residual": -2.879
+    }
+  ],
+  "test_permutation_importance": {
+    "Hardness": 0.03680031449762526,
+    "Solids": 0.010703109270186917,
+    "Chloramines": 0.006846241148307253,
+    "Turbidity": 0.0005122533851100286,
+    "Sulfate": -0.0010158416515463787,
+    "Conductivity": -0.0027331793189735443,
+    "Trihalomethanes": -0.005464901436760772,
+    "Organic_carbon": -0.006266990636078007
+  },
+  "interpretation_note": "Predicting ph from the remaining 8 physicochemical indicators yields low R^2 across both linear and tree-ensemble models because the public dataset exhibits weak cross-parameter coupling (max |r| <= 0.17). Predictions serve only as a rough reference estimate when a reading is missing or for flagging large measurement discrepancies.",
+  "artifact_path": "C:\\Users\\hemch\\Desktop\\jalrakshak\\artifacts\\member1_regressor.joblib"
+}

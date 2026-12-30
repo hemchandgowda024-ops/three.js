@@ -1,0 +1,52 @@
+{
+  "environment": {
+    "model_version": "1.1.0-bciml503",
+    "python": "3.14.4",
+    "scikit_learn": "1.8.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.4",
+    "joblib": "1.5.3",
+    "raw_data_sha256_16": "904004bde729bfe3",
+    "train_split_sha256_16": "0c931e5005584a3d"
+  },
+  "components": {
+    "data_preparation": {
+      "recorded_utc": "2026-12-23T08:21:39+00:00",
+      "model_version": "1.1.0-bciml503",
+      "raw_rows": 3276,
+      "train_rows": 2620,
+      "test_rows": 656,
+      "complete_cases_raw": 2011,
+      "solids_raw_distance_share_pct": 100.0
+    },
+    "member1_regression": {
+      "recorded_utc": "2026-12-23T08:22:06+00:00",
+      "model_version": "1.1.0-bciml503",
+      "target_feature": "ph",
+      "selected_model": "RandomForestRegressor",
+      "test_mae": 1.2283818499360708,
+      "test_rmse": 1.6027346748563849,
+      "test_r2": 0.0007295546614233261
+    },
+    "member2_classification_anomaly": {
+      "recorded_utc": "2026-12-23T08:23:04+00:00",
+      "model_version": "1.1.0-bciml503",
+      "selected_classifier": "BaggingClassifier",
+      "decision_threshold": 0.49,
+      "test_roc_auc": 0.681103515625,
+      "test_f1_macro": 0.6152294710845854,
+      "test_anomaly_rate": 0.042682926829268296,
+      "candidates_evaluated": 8
+    },
+    "member3_clustering_apriori": {
+      "recorded_utc": "2026-12-23T08:23:25+00:00",
+      "model_version": "1.1.0-bciml503",
+      "selected_algorithm": "KMeans (k=2, RobustScaler)",
+      "train_silhouette": 0.09705890581757057,
+      "test_silhouette": 0.09226005048953652,
+      "apriori_frequent_itemsets": 319,
+      "apriori_closed_itemsets": 319,
+      "apriori_rules": 51
+    }
+  }
+}

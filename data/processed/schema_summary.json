@@ -1,0 +1,309 @@
+{
+  "raw_rows": 3276,
+  "raw_columns": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity",
+    "Potability"
+  ],
+  "duplicate_rows": 0,
+  "complete_cases_raw": 2011,
+  "potability_block_runs_in_raw_csv": 16,
+  "train_rows": 2620,
+  "test_rows": 656,
+  "train_class_counts": {
+    "0": 1598,
+    "1": 1022
+  },
+  "test_class_counts": {
+    "0": 400,
+    "1": 256
+  },
+  "feature_names": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "target_class": "Potability",
+  "data_types": {
+    "ph": "Quantitative Continuous (Interval scale, 0-14 acidity/alkalinity)",
+    "Hardness": "Quantitative Continuous (Ratio scale)",
+    "Solids": "Quantitative Continuous (Ratio scale)",
+    "Chloramines": "Quantitative Continuous (Ratio scale)",
+    "Sulfate": "Quantitative Continuous (Ratio scale)",
+    "Conductivity": "Quantitative Continuous (Ratio scale)",
+    "Organic_carbon": "Quantitative Continuous (Ratio scale)",
+    "Trihalomethanes": "Quantitative Continuous (Ratio scale)",
+    "Turbidity": "Quantitative Continuous (Ratio scale)",
+    "Potability": "Qualitative Binary Nominal (0 = Not Potable, 1 = Potable)"
+  },
+  "train_feature_stats": {
+    "ph": {
+      "min": 0.2274990502021987,
+      "q25": 6.098012089946328,
+      "q05": 4.435569954630402,
+      "median": 7.035036795196814,
+      "mean": 7.087743963115666,
+      "q75": 8.065339036104211,
+      "q95": 9.808953462109354,
+      "max": 13.54124023656798,
+      "std": 1.5920092768611025,
+      "iqr": 1.9673269461578826,
+      "missing_train": 387,
+      "missing_test": 104,
+      "iqr_outliers_train": 35,
+      "standard_scaled_range": [
+        -4.31,
+        4.05
+      ],
+      "minmax_scaled_med": 0.511,
+      "data_type": "Quantitative Continuous (Interval scale, 0-14 acidity/alkalinity)"
+    },
+    "Hardness": {
+      "min": 47.432,
+      "q25": 177.228680472385,
+      "q05": 142.2771462352828,
+      "median": 196.92806093779086,
+      "mean": 196.52082664028,
+      "q75": 216.42916793624875,
+      "q95": 250.4272109913318,
+      "max": 323.124,
+      "std": 32.637713086531896,
+      "iqr": 39.20048746386374,
+      "missing_train": 0,
+      "missing_test": 0,
+      "iqr_outliers_train": 73,
+      "standard_scaled_range": [
+        -4.57,
+        3.88
+      ],
+      "minmax_scaled_med": 0.542,
+      "data_type": "Quantitative Continuous (Ratio scale)"
+    },
+    "Solids": {
+      "min": 320.942611274359,
+      "q25": 15508.912365265876,
+      "q05": 9257.117267880578,
+      "median": 20866.335842223954,
+      "mean": 21888.06774906317,
+      "q75": 27152.465983219943,
+      "q95": 38417.14024742052,
+      "max": 61227.19600771213,
+      "std": 8760.10934676102,
+      "iqr": 11643.553617954067,
+      "missing_train": 0,
+      "missing_test": 0,
+      "iqr_outliers_train": 36,
+      "standard_scaled_range": [
+        -2.46,
+        4.49
+      ],
+      "minmax_scaled_med": 0.337,
+      "data_type": "Quantitative Continuous (Ratio scale)"
+    },
+    "Chloramines": {
+      "min": 0.3520000000000003,
+      "q25": 6.122955934941961,
+      "q05": 4.437973023499392,
+      "median": 7.118161983426347,
+      "mean": 7.116362217117437,
+      "q75": 8.112651317823396,
+      "q95": 9.772645958986498,
+      "max": 13.043806107761023,
+      "std": 1.5992199812830483,
+      "iqr": 1.9896953828814343,
+      "missing_train": 0,
+      "missing_test": 0,
+      "iqr_outliers_train": 53,
+      "standard_scaled_range": [
+        -4.23,
+        3.71
+      ],
+      "minmax_scaled_med": 0.533,
+      "data_type": "Quantitative Continuous (Ratio scale)"
+    },
+    "Sulfate": {
+      "min": 129.00000000000003,
+      "q25": 307.9711803074657,
+      "q05": 266.9907934634154,
+      "median": 333.073545745888,
+      "mean": 333.987822917888,
+      "q75": 360.0867793450616,
+      "q95": 403.8643913396832,
+      "max": 481.0306423059972,
+      "std": 41.52618474099271,
+      "iqr": 52.11559903759587,
+      "missing_train": 625,
+      "missing_test": 156,
+      "iqr_outliers_train": 34,
+      "standard_scaled_range": [
+        -4.94,
+        3.54
+      ],
+      "minmax_scaled_med": 0.58,
+      "data_type": "Quantitative Continuous (Ratio scale)"
+    },
+    "Conductivity": {
+      "min": 181.483753985146,
+      "q25": 367.43865600536844,
+      "q05": 300.0603577567047,
+      "median": 424.94133573042495,
+      "mean": 427.91585266249876,
+      "q75": 484.10932308385856,
+      "q95": 567.035993961412,
+      "max": 753.3426195583046,
+      "std": 80.94380503004558,
+      "iqr": 116.67066707849011,
+      "missing_train": 0,
+      "missing_test": 0,
+      "iqr_outliers_train": 7,
+      "standard_scaled_range": [
+        -3.04,
+        4.02
+      ],
+      "minmax_scaled_med": 0.426,
+      "data_type": "Quantitative Continuous (Ratio scale)"
+    },
+    "Organic_carbon": {
+      "min": 2.1999999999999886,
+      "q25": 12.053683572127623,
+      "q05": 8.828229045492417,
+      "median": 14.214779561341032,
+      "mean": 14.27273460789363,
+      "q75": 16.54173055783987,
+      "q95": 19.638044403271188,
+      "max": 27.00670661116601,
+      "std": 3.296556424114558,
+      "iqr": 4.488046985712247,
+      "missing_train": 0,
+      "missing_test": 0,
+      "iqr_outliers_train": 20,
+      "standard_scaled_range": [
+        -3.66,
+        3.86
+      ],
+      "minmax_scaled_med": 0.484,
+      "data_type": "Quantitative Continuous (Ratio scale)"
+    },
+    "Trihalomethanes": {
+      "min": 0.7379999999999995,
+      "q25": 55.51135289515602,
+      "q05": 38.90726106014518,
+      "median": 66.56570894421057,
+      "mean": 66.14271473537521,
+      "q75": 77.16441448605653,
+      "q95": 91.85985151065405,
+      "max": 124.0,
+      "std": 16.21520850840065,
+      "iqr": 21.653061590900506,
+      "missing_train": 134,
+      "missing_test": 28,
+      "iqr_outliers_train": 26,
+      "standard_scaled_range": [
+        -4.03,
+        3.57
+      ],
+      "minmax_scaled_med": 0.534,
+      "data_type": "Quantitative Continuous (Ratio scale)"
+    },
+    "Turbidity": {
+      "min": 1.4922066153042484,
+      "q25": 3.4396077699869516,
+      "q05": 2.6881566568471396,
+      "median": 3.9696018473949692,
+      "mean": 3.9737826576914994,
+      "q75": 4.495064904342749,
+      "q95": 5.224802561727389,
+      "max": 6.739,
+      "std": 0.7803422770474856,
+      "iqr": 1.0554571343557977,
+      "missing_train": 0,
+      "missing_test": 0,
+      "iqr_outliers_train": 14,
+      "standard_scaled_range": [
+        -3.18,
+        3.54
+      ],
+      "minmax_scaled_med": 0.472,
+      "data_type": "Quantitative Continuous (Ratio scale)"
+    }
+  },
+  "similarity_and_scaling_audit": {
+    "centroid_euclidean_raw": 496.0892616582567,
+    "centroid_manhattan_raw": 497.93513510945485,
+    "centroid_cosine_raw": 1.8744985963436989e-07,
+    "centroid_euclidean_scaled": 0.08032658154084049,
+    "centroid_manhattan_scaled": 0.18730431891958202,
+    "centroid_cosine_scaled": 2.0,
+    "solids_raw_sq_distance_share_pct": 100.0,
+    "takeaway": "Without scaling, Solids alone accounts for 100.00% of raw squared Euclidean distance between class centroids, masking smaller-scale indicators (ph, Turbidity). Standard/Robust scaling is essential."
+  },
+  "feature_selection_ranking": [
+    {
+      "feature": "Hardness",
+      "mutual_info": 0.022567070214969398,
+      "anova_f": 0.013873370405171857,
+      "anova_pvalue": 0.9062468346842334
+    },
+    {
+      "feature": "Sulfate",
+      "mutual_info": 0.01677785527723641,
+      "anova_f": 0.42945346410783597,
+      "anova_pvalue": 0.5123148246195284
+    },
+    {
+      "feature": "ph",
+      "mutual_info": 0.009444909700910609,
+      "anova_f": 0.26337653899671976,
+      "anova_pvalue": 0.6078531619549491
+    },
+    {
+      "feature": "Conductivity",
+      "mutual_info": 0.0074391860422555744,
+      "anova_f": 0.018222281876224607,
+      "anova_pvalue": 0.8926302112856904
+    },
+    {
+      "feature": "Organic_carbon",
+      "mutual_info": 0.007346052447198881,
+      "anova_f": 0.44633542512584323,
+      "anova_pvalue": 0.5041392518530644
+    },
+    {
+      "feature": "Turbidity",
+      "mutual_info": 0.002907772778051987,
+      "anova_f": 0.0057965602635052784,
+      "anova_pvalue": 0.9393173971832878
+    },
+    {
+      "feature": "Solids",
+      "mutual_info": 0.0,
+      "anova_f": 1.9998191136672667,
+      "anova_pvalue": 0.15743688688143218
+    },
+    {
+      "feature": "Chloramines",
+      "mutual_info": 0.0,
+      "anova_f": 0.8045010540062382,
+      "anova_pvalue": 0.3698334966672633
+    },
+    {
+      "feature": "Trihalomethanes",
+      "mutual_info": 0.0,
+      "anova_f": 0.03952605104802005,
+      "anova_pvalue": 0.8424255618142045
+    }
+  ]
+}

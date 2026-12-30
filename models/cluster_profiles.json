@@ -1,0 +1,48 @@
+{
+  "0": {
+    "cluster_id": 0,
+    "profile_name": "Profile 0: Elevated Sulfate & Elevated ph",
+    "sample_count_train": 1367,
+    "key_chemical_traits": [
+      "Higher Sulfate (median 358.26 vs 333.07 overall)",
+      "Higher ph (median 7.73 vs 7.04 overall)",
+      "Lower Solids (median 18337.46 vs 20866.34 overall)"
+    ],
+    "feature_medians": {
+      "ph": 7.726777974280626,
+      "Hardness": 196.55206780599016,
+      "Solids": 18337.46091630916,
+      "Chloramines": 7.173229426428975,
+      "Sulfate": 358.2609648969186,
+      "Conductivity": 425.288836697235,
+      "Organic_carbon": 14.383584700151289,
+      "Trihalomethanes": 65.3099573402043,
+      "Turbidity": 3.888235227107233
+    },
+    "contextual_train_potability_rate": 0.3913679590343819,
+    "labeling_note": "Descriptive statistical grouping only. Clusters are not labeled 'safe' or 'unsafe' without verified laboratory units and regulatory thresholds."
+  },
+  "1": {
+    "cluster_id": 1,
+    "profile_name": "Profile 1: Lower Sulfate & Lower ph",
+    "sample_count_train": 1253,
+    "key_chemical_traits": [
+      "Lower Sulfate (median 307.69 vs 333.07 overall)",
+      "Lower ph (median 6.42 vs 7.04 overall)",
+      "Higher Solids (median 24070.26 vs 20866.34 overall)"
+    ],
+    "feature_medians": {
+      "ph": 6.417716046874316,
+      "Hardness": 197.1426366030082,
+      "Solids": 24070.263650635432,
+      "Chloramines": 7.050046536157857,
+      "Sulfate": 307.6945220861755,
+      "Conductivity": 424.461151952724,
+      "Organic_carbon": 13.97408472536074,
+      "Trihalomethanes": 67.62335683270831,
+      "Turbidity": 4.067048744823668
+    },
+    "contextual_train_potability_rate": 0.38866719872306466,
+    "labeling_note": "Descriptive statistical grouping only. Clusters are not labeled 'safe' or 'unsafe' without verified laboratory units and regulatory thresholds."
+  }
+}
